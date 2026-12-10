@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Painted Origins 성과 대시보드</title>
+<title>영상 성과 대시보드</title>
 <style>
   :root {
     --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666;
@@ -62,18 +62,27 @@
   .sharelab { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; font-size: 13px; color: var(--ink2); }
   .sharelab b { color: var(--ink); }
   .note { color: var(--ink2); font-size: 13px; margin: 4px 0 0; }
+  .tabs { display: flex; gap: 4px; margin-top: 16px; border-bottom: 1px solid var(--axis); }
+  .tabs button { border: 0; background: none; color: var(--ink2); font: inherit; font-weight: 600; font-size: 16px;
+                 padding: 10px 16px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <div><h1>Painted Origins 성과 대시보드</h1>
+    <div><h1>영상 성과 대시보드</h1>
     <p class="sub" id="asof">데이터를 불러오는 중…</p></div>
-    <span class="dday" id="dday" title="유지·폐기 판단일 2027-01-09"></span>
+    <span class="dday" id="dday"></span>
   </header>
+  <nav class="tabs" role="tablist" aria-label="채널">
+    <button role="tab" data-ch="painted">Painted Origins</button>
+    <button role="tab" data-ch="mongle">몽글극장</button>
+  </nav>
+  <p class="note" id="chnote"></p>
 
   <div class="card" style="margin-top:20px">
-    <div class="hero"><p class="big" id="total">–</p><span class="sub">세 플랫폼 누적 조회</span><span class="sub" id="totaldelta"></span></div>
+    <div class="hero"><p class="big" id="total">–</p><span class="sub" id="totallab">누적 조회</span><span class="sub" id="totaldelta"></span></div>
     <div class="share" id="share" role="img" aria-label="플랫폼별 조회 비중"></div>
     <div class="sharelab" id="sharelab"></div>
   </div>
@@ -99,16 +108,23 @@
   <div class="card scroll"><table id="eps"></table></div>
 
   <footer>
-    매일 오전 9시(PC가 켜져 있을 때)에 YouTube·TikTok·Instagram 공개 화면 수치를 자동으로 모읍니다.
+    매일 오전 9시(PC가 켜져 있을 때)에 각 채널의 공개 화면 수치를 자동으로 모읍니다.
     원본 데이터: <a href="data/metrics.csv">data/metrics.csv</a>
   </footer>
 </main>
 <script>
-const PLATFORMS = [
+const ALL_PLATFORMS = [
   { key: 'youtube', label: 'YouTube' },
   { key: 'tiktok', label: 'TikTok' },
   { key: 'instagram', label: 'Instagram' },
 ];
+const CHANNELS = {
+  painted: { judge: '2027-01-09', note: '영어 역사 애니 쇼츠 · YouTube·TikTok·Instagram 동시 게시' },
+  mongle:  { judge: '2027-01-20', note: '아동용 그림동화 MV · 지금은 YouTube에만 게시(아동용이라 댓글 꺼짐) · 다른 플랫폼에 올리면 칸이 자동으로 생깁니다' },
+};
+let PLATFORMS = ALL_PLATFORMS, CH = 'painted', TITLES = {};
+const lab = ep => TITLES[ep] || ep.toUpperCase();
+const short = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const fmt = n => (n == null || isNaN(n)) ? '–' : n.toLocaleString('ko-KR');
 const num = s => (s === '' || s == null) ? null : Number(s);
@@ -155,7 +171,7 @@ function tiles(rows, dates) {
       <div class="meta">${delta}</div>
       <div class="kv"><span>팔로워·구독자</span><b>${fmt(acct?.followers)}</b></div>
       <div class="kv"><span>반응률 (좋아요+댓글÷조회)</span><b>${rate}</b></div>
-      <div class="kv"><span>가장 많이 본 편</span><b>${best ? best.ep.toUpperCase() + ' · ' + fmt(best.views) : '–'}</b></div></div>`;
+      <div class="kv"><span>가장 많이 본 편</span><b>${best ? short(lab(best.ep), 14) + ' · ' + fmt(best.views) : '–'}</b></div></div>`;
   }).join('');
 }
 
@@ -174,16 +190,17 @@ function hero(rows, dates) {
     const v = s[p.key]?.[last] || 0;
     return `<span><span class="dot" style="background:var(--${p.key})"></span> ${p.label} <b>${total ? Math.round(v / total * 100) : 0}%</b></span>`;
   }).join('');
-  const days = Math.ceil((new Date('2027-01-09T00:00:00') - new Date()) / 864e5);
-  document.getElementById('dday').textContent = days > 0 ? `판단일까지 D-${days}` : '판단일 지남';
+  document.getElementById('totallab').textContent = PLATFORMS.length > 1 ? `${PLATFORMS.length}개 플랫폼 누적 조회` : `${PLATFORMS[0].label} 누적 조회`;
+  const days = Math.ceil((new Date(CHANNELS[CH].judge + 'T00:00:00') - new Date()) / 864e5);
+  document.getElementById('dday').textContent = days > 0 ? `판단일(${CHANNELS[CH].judge.slice(5).replace('-', '/')})까지 D-${days}` : '판단일 지남';
 }
 
 function epChart(rows, last) {
   const svg = document.getElementById('epchart'), tip = document.getElementById('tip2');
   const cur = rows.filter(r => r.date === last && r.ep !== 'ALL');
-  const eps = [...new Set(cur.map(r => r.ep))].sort();
+  const eps = order(cur);
   if (!eps.length) { svg.innerHTML = ''; return; }
-  const W = 1000, L = 64, R = 80, rowH = 30, barH = 18, T = 8;
+  const W = 1000, L = CH === 'mongle' ? 250 : 64, R = 80, rowH = 30, barH = 18, T = 8;
   const H = T + eps.length * rowH + 8;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const data = eps.map(ep => ({ ep, parts: PLATFORMS.map(p => ({ p, v: cur.find(r => r.ep === ep && r.platform === p.key)?.views || 0 })) }));
@@ -192,7 +209,7 @@ function epChart(rows, last) {
   let g = '', segs = [];
   data.forEach((d, i) => {
     const y = T + i * rowH + (rowH - barH) / 2;
-    g += `<text x="${L - 10}" y="${y + barH / 2 + 4}" text-anchor="end" font-size="13" fill="${css('--ink')}">${d.ep.toUpperCase()}</text>`;
+    g += `<text x="${L - 10}" y="${y + barH / 2 + 4}" text-anchor="end" font-size="13" fill="${css('--ink')}">${short(lab(d.ep), 18)}</text>`;
     let x = L; const shown = d.parts.filter(x => x.v > 0);
     shown.forEach((part, k) => {
       const w = Math.max(sx(part.v) - (k < shown.length - 1 ? 2 : 0), 1);
@@ -211,7 +228,7 @@ function epChart(rows, last) {
   svg.querySelectorAll('path[data-i]').forEach(el => {
     el.addEventListener('mousemove', ev => {
       const s = segs[el.dataset.i], box = svg.parentElement.getBoundingClientRect();
-      tip.innerHTML = `<b>${s.ep.toUpperCase()}</b> · ${s.p}<br>조회 ${fmt(s.v)}`;
+      tip.innerHTML = `<b>${lab(s.ep)}</b> · ${s.p}<br>조회 ${fmt(s.v)}`;
       tip.style.display = 'block';
       tip.style.left = Math.min(ev.clientX - box.left + 12, box.width - tip.offsetWidth) + 'px';
       tip.style.top = (ev.clientY - box.top + 12) + 'px';
@@ -281,10 +298,10 @@ function niceStep(raw) {
 
 function table(rows, last) {
   const cur = rows.filter(r => r.date === last && r.ep !== 'ALL');
-  const eps = [...new Set(cur.map(r => r.ep))].sort().reverse();
+  const eps = CH === 'mongle' ? order(cur) : order(cur).reverse();
   const el = document.getElementById('eps');
   if (!eps.length) { el.innerHTML = '<tr><td class="empty">아직 수집된 데이터가 없습니다.</td></tr>'; return; }
-  const h = `<thead><tr><th>편</th>${PLATFORMS.map(p => `<th>${p.label} 조회</th><th>좋아요</th><th>댓글</th>`).join('')}<th>합계 조회</th></tr></thead>`;
+  const h = `<thead><tr><th>${CH === 'mongle' ? '영상' : '편'}</th>${PLATFORMS.map(p => `<th>${p.label} 조회</th><th>좋아요</th><th>댓글</th>`).join('')}<th>합계 조회</th></tr></thead>`;
   const b = eps.map(ep => {
     let sum = 0;
     const cells = PLATFORMS.map(p => {
@@ -293,31 +310,60 @@ function table(rows, last) {
       const v = r?.url ? `<a href="${r.url}">${fmt(r.views)}</a>` : fmt(r?.views);
       return `<td>${v}</td><td>${fmt(r?.likes)}</td><td>${fmt(r?.comments)}</td>`;
     }).join('');
-    return `<tr><td>${ep.toUpperCase()}</td>${cells}<td><b>${fmt(sum)}</b></td></tr>`;
+    return `<tr><td>${lab(ep)}</td>${cells}<td><b>${fmt(sum)}</b></td></tr>`;
   }).join('');
   el.innerHTML = h + `<tbody>${b}</tbody>`;
 }
 
-load().then(rows => {
+// episode order: Painted Origins by episode number, 몽글극장 by total views
+function order(cur) {
+  const eps = [...new Set(cur.map(r => r.ep))];
+  if (CH !== 'mongle') return eps.sort();
+  const tot = ep => cur.filter(r => r.ep === ep).reduce((a, r) => a + (r.views || 0), 0);
+  return eps.sort((a, b) => tot(b) - tot(a));
+}
+
+let EVERY = [];
+function render(ch) {
+  CH = CHANNELS[ch] ? ch : 'painted';
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.ch === CH)));
+  document.getElementById('chnote').textContent = CHANNELS[CH].note;
+  const rows = EVERY.filter(r => r.channel === CH);
+  const has = new Set(rows.map(r => r.platform));
+  PLATFORMS = ALL_PLATFORMS.filter(p => has.has(p.key));
+  if (!PLATFORMS.length) PLATFORMS = [ALL_PLATFORMS[0]];
+  TITLES = {};
+  rows.forEach(r => { if (r.title) TITLES[r.ep] = r.title; });
   ALL_DATES = [...new Set(rows.map(r => r.date))].sort();
   SERIES = series(rows);
   const last = ALL_DATES[ALL_DATES.length - 1];
-  document.getElementById('asof').textContent = last ? `마지막 수집: ${last} · 수집 ${ALL_DATES.length}일치` : '아직 수집된 데이터가 없습니다.';
+  document.getElementById('asof').textContent = last ? `마지막 수집: ${last} · 수집 ${ALL_DATES.length}일치` : '이 채널은 아직 수집된 데이터가 없습니다. 다음 09:00 수집부터 채워집니다.';
   document.getElementById('legend').innerHTML = PLATFORMS.map(p =>
     `<span><span class="dot" style="background:var(--${p.key})"></span>${p.label}</span>`).join('');
   document.getElementById('legend2').innerHTML = document.getElementById('legend').innerHTML;
+  document.getElementById('epchartlab').textContent = CH === 'mongle' ? '영상별 조회수 (많은 순)' : '편별 조회수';
+  document.getElementById('totaldelta').innerHTML = '';
+  document.getElementById('trendnote')?.remove();
+  if (!last) { ['tiles', 'share', 'sharelab', 'epchart', 'chart', 'eps'].forEach(id => document.getElementById(id).innerHTML = '');
+    document.getElementById('total').textContent = '–'; hero(rows, [undefined]); return; }
   hero(rows, ALL_DATES);
   tiles(rows, ALL_DATES);
   epChart(rows, last);
   chart();
-  if (ALL_DATES.length < 2) document.getElementById('legend').insertAdjacentHTML('afterend', '<p class="note">추이 선은 수집 2일차(12/11)부터 이어집니다.</p>');
+  if (ALL_DATES.length < 2) document.getElementById('legend').insertAdjacentHTML('afterend', '<p class="note" id="trendnote">추이 선은 수집 2일차부터 이어집니다.</p>');
   table(rows, last);
+}
+
+load().then(rows => {
+  EVERY = rows.map(r => ({ ...r, channel: r.channel || 'painted' }));
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#' + b.dataset.ch); render(b.dataset.ch); }));
   document.querySelectorAll('#range button').forEach(b => b.addEventListener('click', () => {
     DAYS = Number(b.dataset.days);
     document.querySelectorAll('#range button').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
     chart();
   }));
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { chart(); epChart(rows, last); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => render(CH));
+  render(location.hash.slice(1) || 'painted');
 }).catch(() => { document.getElementById('asof').textContent = '데이터 파일을 읽지 못했습니다.'; });
 </script>
 </body>

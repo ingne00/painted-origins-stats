@@ -1,37 +1,47 @@
-date,platform,ep,views,likes,comments,shares,followers,url
-2026-12-10,youtube,ep01,1389,43,4,0,,https://youtube.com/shorts/18q4LNcZ_Lo
-2026-12-10,youtube,ep02,194,6,0,0,,https://youtube.com/shorts/-8sLMyCW3lY
-2026-12-10,youtube,ep03,548,16,0,0,,https://youtube.com/shorts/NJWKubOhUYk
-2026-12-10,youtube,ep04,12,0,0,0,,https://youtube.com/shorts/cUY8K0uZcGA
-2026-12-10,youtube,ep05,6,0,0,0,,https://youtube.com/shorts/Y1Ge4RXNSQk
-2026-12-10,youtube,ep06,7,0,0,0,,https://youtube.com/shorts/5jiKkpnSv34
-2026-12-10,youtube,ep07,5,0,0,0,,https://youtube.com/shorts/L6FB8Cj7R-o
-2026-12-10,youtube,ep08,46,1,0,2,,https://youtube.com/shorts/_XM8-UDp0GQ
-2026-12-10,youtube,ep09,64,4,0,0,,https://youtube.com/shorts/DUwfVL4fxCc
-2026-12-10,youtube,ep10,825,19,0,0,,https://youtube.com/shorts/0Dza7mD_el8
-2026-12-10,youtube,ep11,18,0,1,0,,https://youtube.com/shorts/Y6tcBgv1bOg
-2026-12-10,youtube,ALL,,,,,3,
-2026-12-10,tiktok,ep01,142,4,0,,,https://www.tiktok.com/@user4917629816259/video/7716771390199844116
-2026-12-10,tiktok,ep02,313,9,0,,,https://www.tiktok.com/@user4917629816259/video/7716771773982952705
-2026-12-10,tiktok,ep03,155,7,0,,,https://www.tiktok.com/@user4917629816259/video/7716772195841608980
-2026-12-10,tiktok,ep04,161,2,0,,,https://www.tiktok.com/@user4917629816259/video/7716916429030706452
-2026-12-10,tiktok,ep05,205,4,0,,,https://www.tiktok.com/@user4917629816259/video/7716930171160382740
-2026-12-10,tiktok,ep06,241,4,0,,,https://www.tiktok.com/@user4917629816259/video/7717075710203972885
-2026-12-10,tiktok,ep07,0,0,0,,,https://www.tiktok.com/@user4917629816259/video/7717086725356522773
-2026-12-10,tiktok,ep08,0,0,0,,,https://www.tiktok.com/@user4917629816259/video/7717091708051213589
-2026-12-10,tiktok,ep09,0,0,0,,,https://www.tiktok.com/@user4917629816259/video/7717097165260098822
-2026-12-10,tiktok,ep10,0,0,0,,,https://www.tiktok.com/@user4917629816259/video/7717102711568698644
-2026-12-10,tiktok,ep11,13,0,1,,,https://www.tiktok.com/@user4917629816259/video/7717642318429310228
-2026-12-10,tiktok,ALL,,,,,1,
-2026-12-10,instagram,ep01,199,5,0,0,,https://www.instagram.com/0unicorrn0/reel/DgrEAPXpPma/
-2026-12-10,instagram,ep02,19,1,0,0,,https://www.instagram.com/0unicorrn0/reel/DgrETmONJyc/
-2026-12-10,instagram,ep03,1252,49,0,14,,https://www.instagram.com/0unicorrn0/reel/DgrEnkepsvf/
-2026-12-10,instagram,ep04,112,1,0,0,,https://www.instagram.com/0unicorrn0/reel/DgsDyo7vWgp/
-2026-12-10,instagram,ep05,138,2,0,1,,https://www.instagram.com/0unicorrn0/reel/DgsJ1c-PHQ1/
-2026-12-10,instagram,ep06,1334,32,0,7,,https://www.instagram.com/0unicorrn0/reel/DgtKkY5B3RX/
-2026-12-10,instagram,ep07,1179,35,0,0,,https://www.instagram.com/0unicorrn0/reel/DgtPfCVBzb9/
-2026-12-10,instagram,ep08,386,7,0,0,,https://www.instagram.com/0unicorrn0/reel/DgtRsfhh1NB/
-2026-12-10,instagram,ep09,190,4,0,0,,https://www.instagram.com/0unicorrn0/reel/DgtUHwWhACu/
-2026-12-10,instagram,ep10,1218,17,0,0,,https://www.instagram.com/0unicorrn0/reel/DgtXWdBs1PF/
-2026-12-10,instagram,ep11,14,1,1,0,,https://www.instagram.com/0unicorrn0/reel/DgxGIiqPAtM/
-2026-12-10,instagram,ALL,,,,,2,
+date,channel,platform,ep,title,views,likes,comments,shares,followers,url
+2026-12-10,painted,youtube,ep01,,1389,43,4,0,,https://youtube.com/shorts/18q4LNcZ_Lo
+2026-12-10,painted,youtube,ep02,,194,6,0,0,,https://youtube.com/shorts/-8sLMyCW3lY
+2026-12-10,painted,youtube,ep03,,548,16,0,0,,https://youtube.com/shorts/NJWKubOhUYk
+2026-12-10,painted,youtube,ep04,,12,0,0,0,,https://youtube.com/shorts/cUY8K0uZcGA
+2026-12-10,painted,youtube,ep05,,6,0,0,0,,https://youtube.com/shorts/Y1Ge4RXNSQk
+2026-12-10,painted,youtube,ep06,,7,0,0,0,,https://youtube.com/shorts/5jiKkpnSv34
+2026-12-10,painted,youtube,ep07,,5,0,0,0,,https://youtube.com/shorts/L6FB8Cj7R-o
+2026-12-10,painted,youtube,ep08,,46,1,0,2,,https://youtube.com/shorts/_XM8-UDp0GQ
+2026-12-10,painted,youtube,ep09,,64,4,0,0,,https://youtube.com/shorts/DUwfVL4fxCc
+2026-12-10,painted,youtube,ep10,,829,19,0,0,,https://youtube.com/shorts/0Dza7mD_el8
+2026-12-10,painted,youtube,ep11,,32,1,1,0,,https://youtube.com/shorts/Y6tcBgv1bOg
+2026-12-10,painted,youtube,ALL,,,,,,3,
+2026-12-10,painted,tiktok,ep01,,142,4,0,,,https://www.tiktok.com/@user4917629816259/video/7716771390199844116
+2026-12-10,painted,tiktok,ep02,,313,9,0,,,https://www.tiktok.com/@user4917629816259/video/7716771773982952705
+2026-12-10,painted,tiktok,ep03,,155,7,0,,,https://www.tiktok.com/@user4917629816259/video/7716772195841608980
+2026-12-10,painted,tiktok,ep04,,161,2,0,,,https://www.tiktok.com/@user4917629816259/video/7716916429030706452
+2026-12-10,painted,tiktok,ep05,,205,4,0,,,https://www.tiktok.com/@user4917629816259/video/7716930171160382740
+2026-12-10,painted,tiktok,ep06,,241,4,0,,,https://www.tiktok.com/@user4917629816259/video/7717075710203972885
+2026-12-10,painted,tiktok,ep07,,0,0,0,,,https://www.tiktok.com/@user4917629816259/video/7717086725356522773
+2026-12-10,painted,tiktok,ep08,,0,0,0,,,https://www.tiktok.com/@user4917629816259/video/7717091708051213589
+2026-12-10,painted,tiktok,ep09,,0,0,0,,,https://www.tiktok.com/@user4917629816259/video/7717097165260098822
+2026-12-10,painted,tiktok,ep10,,0,0,0,,,https://www.tiktok.com/@user4917629816259/video/7717102711568698644
+2026-12-10,painted,tiktok,ep11,,25,1,1,,,https://www.tiktok.com/@user4917629816259/video/7717642318429310228
+2026-12-10,painted,tiktok,ALL,,,,,,1,
+2026-12-10,painted,instagram,ep01,,199,5,0,,,https://www.instagram.com/0unicorrn0/reel/DgrEAPXpPma/
+2026-12-10,painted,instagram,ep02,,19,1,0,,,https://www.instagram.com/0unicorrn0/reel/DgrETmONJyc/
+2026-12-10,painted,instagram,ep03,,1252,49,0,14,,https://www.instagram.com/0unicorrn0/reel/DgrEnkepsvf/
+2026-12-10,painted,instagram,ep04,,112,1,0,,,https://www.instagram.com/0unicorrn0/reel/DgsDyo7vWgp/
+2026-12-10,painted,instagram,ep05,,138,2,0,1,,https://www.instagram.com/0unicorrn0/reel/DgsJ1c-PHQ1/
+2026-12-10,painted,instagram,ep06,,1334,32,0,7,,https://www.instagram.com/0unicorrn0/reel/DgtKkY5B3RX/
+2026-12-10,painted,instagram,ep07,,1179,35,0,,,https://www.instagram.com/0unicorrn0/reel/DgtPfCVBzb9/
+2026-12-10,painted,instagram,ep08,,386,7,0,,,https://www.instagram.com/0unicorrn0/reel/DgtRsfhh1NB/
+2026-12-10,painted,instagram,ep09,,190,4,0,,,https://www.instagram.com/0unicorrn0/reel/DgtUHwWhACu/
+2026-12-10,painted,instagram,ep10,,1218,17,0,,,https://www.instagram.com/0unicorrn0/reel/DgtXWdBs1PF/
+2026-12-10,painted,instagram,ep11,,15,1,1,,,https://www.instagram.com/0unicorrn0/reel/DgxGIiqPAtM/
+2026-12-10,painted,instagram,ALL,,,,,,2,
+2026-12-10,mongle,youtube,Dz6l_Qi2Hu0,폭풍에 꺼진 등대 불 작은 고래가 다시 켰어요 파도 등대의 작은 고래,0,0,0,,,https://youtu.be/Dz6l_Qi2Hu0
+2026-12-10,mongle,youtube,YLFy6J7sHMQ,톱니 세 개로 만든 구리빛 로봇 친구 톱니루 노래,0,0,0,,,https://youtu.be/YLFy6J7sHMQ
+2026-12-10,mongle,youtube,CLv1dasUvCQ,은하수 기차 자장가 잠들기 전 2분 창가에 등불을 켜 두는 밤,0,0,0,,,https://youtu.be/CLv1dasUvCQ
+2026-12-10,mongle,youtube,XYhkFeVWRDI,하나 둘 셋 출발! 등원길에 부르는 겨울 아침 행진곡,3,0,0,,,https://youtu.be/XYhkFeVWRDI
+2026-12-10,mongle,youtube,ig-lX95Zoxg,낮에는 없던 기차가 밤마다 간이역에 서 있었어요 별빛 엔진,0,0,0,,,https://youtu.be/ig-lX95Zoxg
+2026-12-10,mongle,youtube,7PYqBV9iWMw,까만 밤도 무섭지 않아 작은 고래와 파도 등대 #shorts,0,0,0,,,https://youtu.be/7PYqBV9iWMw
+2026-12-10,mongle,youtube,byGsRmsXaZs,고장 난 게 아니야 너무 오래 혼자였던 거야 별빛 엔진 #shorts,0,0,0,,,https://youtu.be/byGsRmsXaZs
+2026-12-10,mongle,youtube,B3n2qEUANdw,오늘 밤 아이와 함께 타는 은하수 기차 1분 잠자리 노래 #shorts,0,0,0,,,https://youtu.be/B3n2qEUANdw
+2026-12-10,mongle,youtube,fVzsgRRHNeg,겨울 아침 문을 열면 하나 둘 셋 출발! 등원길 노래 #shorts,0,0,0,,,https://youtu.be/fVzsgRRHNeg
+2026-12-10,mongle,youtube,ALL,,,,,,0,

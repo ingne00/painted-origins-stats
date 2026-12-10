@@ -1,4 +1,4 @@
-﻿# Daily metrics collector for the Painted Origins dashboard (run by Task Scheduler at 09:00).
+﻿# Daily metrics collector for the Painted Origins + 몽글극장 dashboard (run by Task Scheduler at 09:00).
 # Reads posted URLs from the posting log, asks Aside to read public counts, rewrites today's rows in data/metrics.csv, commits and pushes.
 param([switch]$NoPush)
 $repo = 'F:\painted-origins-stats'
@@ -24,35 +24,48 @@ $tasks = [ordered]@{
 }
 
 $rows = @()
+function Add-Rows($out, $ch, $pl, $idPat, $urlOf) {
+  $n = 0
+  foreach ($m in [regex]::Matches($out, "ROW\|($idPat)\|([\d-]+)\|([\d-]+)\|([\d-]+)\|([\d-]+)(?:\|([^\r\n]*))?")) {
+    $ep = $m.Groups[1].Value
+    if ($script:rows | Where-Object { $_.channel -eq $ch -and $_.platform -eq $pl -and $_.ep -eq $ep }) { continue }
+    $v = 2..5 | ForEach-Object { $x = $m.Groups[$_].Value; if ($x -eq '-') { '' } else { $x } }
+    $title = ($m.Groups[6].Value -replace '[,|"]', ' ' -replace '\s{2,}', ' ').Trim()
+    $script:rows += [pscustomobject]@{ date = $today; channel = $ch; platform = $pl; ep = $ep; title = $title; views = $v[0]; likes = $v[1]; comments = $v[2]; shares = $v[3]; followers = ''; url = (& $urlOf $ep) }
+    $n++
+  }
+  $f = [regex]::Match($out, 'FOLLOWERS\|(\d+)')
+  if ($f.Success) { $script:rows += [pscustomobject]@{ date = $today; channel = $ch; platform = $pl; ep = 'ALL'; title = ''; views = ''; likes = ''; comments = ''; shares = ''; followers = $f.Groups[1].Value; url = '' } }
+  $flags = ([regex]::Matches($out, '(STEP_FAILED|IG_BACK|YT_BACK)=\S+') | ForEach-Object { $_.Value }) -join ' '
+  Write-Run "$ch $pl : $n videos, followers=$($f.Groups[1].Value) $flags"
+}
+function Invoke-Aside($title, $ask) {
+  $mutex = New-Object System.Threading.Mutex($false, 'Local\InstaQueuePost')
+  try { $got = $mutex.WaitOne([TimeSpan]::FromMinutes(60)) } catch [System.Threading.AbandonedMutexException] { $got = $true }
+  if (-not $got) { Write-Run "$title : skipped (Aside busy)"; return '' }
+  $out = & $aside exec --agent claude-code --title $title --timeout 30m $ask 2>&1 | Out-String
+  $mutex.ReleaseMutex()
+  return $out
+}
 foreach ($pl in $tasks.Keys) {
   $list = $urls.Keys | Where-Object { $_ -like "$pl|*" } | Sort-Object | ForEach-Object { "$($_.Split('|')[1]) $($urls[$_])" }
   if (-not $list) { continue }
   $ask = "$rules`n$($tasks[$pl])`nVideos:`n$($list -join "`n")`nOutput one line per video exactly like ROW|ep11|views|likes|comments|shares and one line FOLLOWERS|number."
-  $mutex = New-Object System.Threading.Mutex($false, 'Local\InstaQueuePost')
-  try { $got = $mutex.WaitOne([TimeSpan]::FromMinutes(60)) } catch [System.Threading.AbandonedMutexException] { $got = $true }
-  if (-not $got) { Write-Run "$pl : skipped (Aside busy)"; continue }
-  $out = & $aside exec --agent claude-code --title "Painted Origins stats $pl" --timeout 30m $ask 2>&1 | Out-String
-  $mutex.ReleaseMutex()
-  $n = 0
-  foreach ($m in [regex]::Matches($out, 'ROW\|(ep\d+)\|([\d-]+)\|([\d-]+)\|([\d-]+)\|([\d-]+)')) {
-    $ep = $m.Groups[1].Value
-    if ($rows | Where-Object { $_.platform -eq $pl -and $_.ep -eq $ep }) { continue }
-    $v = 2..5 | ForEach-Object { $x = $m.Groups[$_].Value; if ($x -eq '-') { '' } else { $x } }
-    $rows += [pscustomobject]@{ date = $today; platform = $pl; ep = $ep; views = $v[0]; likes = $v[1]; comments = $v[2]; shares = $v[3]; followers = ''; url = $urls["$pl|$ep"] }
-    $n++
-  }
-  $f = [regex]::Match($out, 'FOLLOWERS\|(\d+)')
-  if ($f.Success) { $rows += [pscustomobject]@{ date = $today; platform = $pl; ep = 'ALL'; views = ''; likes = ''; comments = ''; shares = ''; followers = $f.Groups[1].Value; url = '' } }
-  $fail = [regex]::Match($out, 'STEP_FAILED=\S+').Value
-  $back = [regex]::Match($out, 'IG_BACK=\S+').Value
-  Write-Run "$pl : $n videos, followers=$($f.Groups[1].Value) $fail $back"
+  $out = Invoke-Aside "Painted Origins stats $pl" $ask
+  $p = $pl
+  Add-Rows $out 'painted' $pl 'ep\d+' { param($e) $urls["$p|$e"] }.GetNewClosure()
 }
 
+# 몽글극장 (YouTube only, made-for-kids brand channel under the 니그스 Google account)
+$mongle = "$rules`nYouTube Studio: note which channel is active now. Open the account switcher and switch to the brand channel '몽글극장' (@mongletheater, id UCIve71nRLvjQhLeg9MSttDA). In Content, read EVERY video (Videos tab and Shorts tab): video id, views, likes, comments, and the title. Read the subscriber count from the dashboard. Then switch back to the channel that was active at the start and print YT_BACK=<that channel name>.`nOutput one line per video exactly like ROW|<videoId>|views|likes|comments|-|<title> and one line FOLLOWERS|number."
+$out = Invoke-Aside '몽글극장 stats youtube' $mongle
+Add-Rows $out 'mongle' 'youtube' '[A-Za-z0-9_-]{11}' { param($e) "https://youtu.be/$e" }
+
 if (-not $rows) { Write-Run 'no rows collected; nothing written'; exit 1 }
-$head = 'date,platform,ep,views,likes,comments,shares,followers,url'
+$head = 'date,channel,platform,ep,title,views,likes,comments,shares,followers,url'
 $keep = @()
 if (Test-Path $csv) { $keep = Get-Content -Encoding utf8 $csv | Select-Object -Skip 1 | Where-Object { $_ -and -not $_.StartsWith("$today,") } }
-$new = $rows | ForEach-Object { ($_.date, $_.platform, $_.ep, $_.views, $_.likes, $_.comments, $_.shares, $_.followers, $_.url) -join ',' }
+$new = $rows | ForEach-Object { ($_.date, $_.channel, $_.platform, $_.ep, $_.title, $_.views, $_.likes, $_.comments, $_.shares, $_.followers, $_.url) -join ',' }
 [IO.File]::WriteAllLines($csv, [string[]](@($head) + $keep + $new), (New-Object System.Text.UTF8Encoding($false)))
 Write-Run "wrote $($rows.Count) rows for $today"
 
