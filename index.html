@@ -66,6 +66,26 @@
   .tabs button { border: 0; background: none; color: var(--ink2); font: inherit; font-weight: 600; font-size: 16px;
                  padding: 10px 16px; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; }
   .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .grid2 { display: grid; grid-template-columns: 3fr 2fr; gap: 12px; margin-top: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  h3 { font-size: 15px; margin: 0 0 10px; }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--grid); font-size: 14px; }
+  .list li:last-child { border-bottom: 0; }
+  .tag { flex: none; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 1px 8px; border: 1px solid currentColor; }
+  .t-crit { color: #dc3c3d; } .t-warn { color: #b57d00; } .t-good { color: var(--up); } .t-info { color: var(--ink2); }
+  .when { flex: none; width: 64px; color: var(--ink2); font-size: 13px; }
+  .who { margin-left: auto; flex: none; color: var(--ink2); font-size: 12px; }
+  .done { text-decoration: line-through; color: var(--ink2); }
+  .money .row { margin: 10px 0 16px; }
+  .money .lbl { display: flex; justify-content: space-between; font-size: 14px; }
+  .money .lbl span { color: var(--ink2); font-size: 13px; }
+  .bar { height: 10px; background: var(--grid); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .bar div { height: 100%; border-radius: 999px; min-width: 4px; }
+  .badge { font-size: 12px; white-space: nowrap; }
+  .memo { padding: 8px 0; border-bottom: 1px solid var(--grid); font-size: 14px; }
+  .memo:last-child { border-bottom: 0; }
+  .memo b { color: var(--ink2); font-weight: 600; margin-right: 8px; }
 </style>
 </head>
 <body>
@@ -81,6 +101,11 @@
   </nav>
   <p class="note" id="chnote"></p>
 
+  <section class="grid2">
+    <div class="card"><h3>오늘의 판단 — 무엇을 할까</h3><ul class="list" id="actions"></ul></div>
+    <div class="card"><h3>일정 (지난 미완료 + 앞으로 14일)</h3><ul class="list" id="sched"></ul></div>
+  </section>
+
   <div class="card" style="margin-top:20px">
     <div class="hero"><p class="big" id="total">–</p><span class="sub" id="totallab">누적 조회</span><span class="sub" id="totaldelta"></span></div>
     <div class="share" id="share" role="img" aria-label="플랫폼별 조회 비중"></div>
@@ -89,7 +114,10 @@
 
   <section class="tiles" id="tiles" aria-label="플랫폼별 요약"></section>
 
-  <h2>편별 조회수</h2>
+  <h2>수익화 진행률</h2>
+  <div class="card money" id="money"></div>
+
+  <h2 id="epchartlab">편별 조회수</h2>
   <div class="card">
     <div class="legend" id="legend2"></div>
     <div class="chartwrap"><svg id="epchart" role="img" aria-label="편별 플랫폼 조회수 막대그래프"></svg><div class="tip" id="tip2"></div></div>
@@ -106,6 +134,9 @@
 
   <h2>편별 최신 수치</h2>
   <div class="card scroll"><table id="eps"></table></div>
+
+  <h2>대표 메모</h2>
+  <div class="card" id="notes"></div>
 
   <footer>
     매일 오전 9시(PC가 켜져 있을 때)에 각 채널의 공개 화면 수치를 자동으로 모읍니다.
@@ -296,12 +327,36 @@ function niceStep(raw) {
   return [1, 2, 5, 10].map(m => m * p).find(s => s >= raw) || p * 10;
 }
 
+// per-episode verdict used by the table and the action list
+function verdicts(rows, last) {
+  const cur = rows.filter(r => r.date === last && r.ep !== 'ALL');
+  const eps = [...new Set(cur.map(r => r.ep))];
+  const tot = ep => cur.filter(r => r.ep === ep).reduce((a, r) => a + (r.views || 0), 0);
+  const top = eps.slice().sort((a, b) => tot(b) - tot(a))[0];
+  const out = {};
+  for (const ep of eps) {
+    const mine = cur.filter(r => r.ep === ep), v = [];
+    const zero = mine.filter(r => r.views === 0).map(r => PLATFORMS.find(p => p.key === r.platform)?.label);
+    const some = mine.some(r => r.views > 0);
+    if (zero.length && some) v.push({ c: 't-crit', t: `${zero.join('·')} 노출 0` });
+    const views = tot(ep), eng = mine.reduce((a, r) => a + (r.likes || 0) + (r.comments || 0), 0);
+    if (ep === top && views > 0) v.push({ c: 't-good', t: '최상위' });
+    if (views >= 100 && eng / views >= 0.03) v.push({ c: 't-good', t: '반응 좋음' });
+    if (views >= 200 && eng / views < 0.015) v.push({ c: 't-warn', t: '훅·CTA 점검' });
+    out[ep] = v;
+  }
+  return out;
+}
+
 function table(rows, last) {
   const cur = rows.filter(r => r.date === last && r.ep !== 'ALL');
+  const prevDate = ALL_DATES[ALL_DATES.length - 2];
+  const prev = prevDate ? rows.filter(r => r.date === prevDate && r.ep !== 'ALL') : null;
   const eps = CH === 'mongle' ? order(cur) : order(cur).reverse();
+  const ver = verdicts(rows, last);
   const el = document.getElementById('eps');
   if (!eps.length) { el.innerHTML = '<tr><td class="empty">아직 수집된 데이터가 없습니다.</td></tr>'; return; }
-  const h = `<thead><tr><th>${CH === 'mongle' ? '영상' : '편'}</th>${PLATFORMS.map(p => `<th>${p.label} 조회</th><th>좋아요</th><th>댓글</th>`).join('')}<th>합계 조회</th></tr></thead>`;
+  const h = `<thead><tr><th>${CH === 'mongle' ? '영상' : '편'}</th>${PLATFORMS.map(p => `<th>${p.label} 조회</th><th>좋아요</th><th>댓글</th>`).join('')}<th>합계 조회</th><th>전날 대비</th><th>판단</th></tr></thead>`;
   const b = eps.map(ep => {
     let sum = 0;
     const cells = PLATFORMS.map(p => {
@@ -310,9 +365,101 @@ function table(rows, last) {
       const v = r?.url ? `<a href="${r.url}">${fmt(r.views)}</a>` : fmt(r?.views);
       return `<td>${v}</td><td>${fmt(r?.likes)}</td><td>${fmt(r?.comments)}</td>`;
     }).join('');
-    return `<tr><td>${lab(ep)}</td>${cells}<td><b>${fmt(sum)}</b></td></tr>`;
+    const before = prev ? prev.filter(r => r.ep === ep).reduce((a, r) => a + (r.views || 0), 0) : null;
+    const d = before == null ? '–' : `<span class="${sum - before >= 0 ? 'up' : 'down'}">${sum - before >= 0 ? '+' : ''}${fmt(sum - before)}</span>`;
+    const badges = (ver[ep] || []).map(x => `<span class="tag badge ${x.c}">${x.t}</span>`).join(' ') || '–';
+    return `<tr><td>${lab(ep)}</td>${cells}<td><b>${fmt(sum)}</b></td><td>${d}</td><td style="text-align:left">${badges}</td></tr>`;
   }).join('');
   el.innerHTML = h + `<tbody>${b}</tbody>`;
+}
+
+// ---- management layer: actions, schedule, monetization, memos ----
+let SCHED = [], NOTES = [];
+const todayStr = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const mine = x => x.channel === CH || x.channel === 'all';
+const li = (tag, cls, text, who = '') => `<li><span class="tag ${cls}">${tag}</span><span>${text}</span>${who ? `<span class="who">${who}</span>` : ''}</li>`;
+
+function actions(rows, last) {
+  const today = todayStr(), out = [];
+  for (const s of SCHED.filter(s => mine(s) && !s.done && s.date < today)) out.push(li('지연', 't-crit', `${s.date.slice(5)} ${s.task}`, s.owner));
+  for (const s of SCHED.filter(s => mine(s) && !s.done && s.date === today)) out.push(li('오늘', 't-warn', s.task, s.owner));
+  if (last) {
+    const cur = rows.filter(r => r.date === last && r.ep !== 'ALL');
+    for (const p of PLATFORMS) {
+      const mineP = cur.filter(r => r.platform === p.key), zero = mineP.filter(r => r.views === 0);
+      if (zero.length && zero.length < mineP.length / 2)
+        out.push(li('위험', 't-crit', `${p.label} ${zero.map(r => short(lab(r.ep), 10)).join('·')} 조회 0 — 지우거나 다시 올리지 말고, 하루 1편 간격 유지`));
+      else if (zero.length)
+        out.push(li('초기', 't-info', `${p.label} 영상 ${mineP.length}개 중 ${zero.length}개가 아직 조회 0 — 신규 채널 노출 초기. 업로드 간격 지키기, 쇼츠→본편·재생목록 연결`));
+    }
+    const s = SERIES, total = PLATFORMS.reduce((a, p) => a + (s[p.key]?.[last] || 0), 0);
+    const lead = PLATFORMS.slice().sort((a, b) => (s[b.key]?.[last] || 0) - (s[a.key]?.[last] || 0))[0];
+    if (PLATFORMS.length > 1 && total) out.push(li('집중', 't-good', `주력 플랫폼은 ${lead.label} (조회 ${Math.round((s[lead.key]?.[last] || 0) / total * 100)}%) — 게시 직후 반응·고정 댓글을 여기부터 확인`));
+    const tot = ep => cur.filter(r => r.ep === ep).reduce((a, r) => a + (r.views || 0), 0);
+    const eps = [...new Set(cur.map(r => r.ep))].sort((a, b) => tot(b) - tot(a));
+    if (eps.length && tot(eps[0]) > 0) out.push(li('기회', 't-good', `최다 조회: ${short(lab(eps[0]), 24)} (${fmt(tot(eps[0]))}회) — 같은 주제·제목 형식의 후속편을 우선 배치`));
+    const prevDate = ALL_DATES[ALL_DATES.length - 2];
+    if (prevDate) {
+      const gain = ep => tot(ep) - rows.filter(r => r.date === prevDate && r.ep === ep).reduce((a, r) => a + (r.views || 0), 0);
+      const g = eps.slice().sort((a, b) => gain(b) - gain(a))[0];
+      if (g && gain(g) > 0) out.push(li('상승', 't-good', `어제보다 가장 많이 늘어난 영상: ${short(lab(g), 24)} (+${fmt(gain(g))})`));
+    }
+    const fol = PLATFORMS.reduce((a, p) => a + (rows.find(r => r.date === last && r.platform === p.key && r.ep === 'ALL')?.followers || 0), 0);
+    if (total) out.push(li('병목', 't-warn', `구독·팔로우 전환율 ${(fol / total * 100).toFixed(2)}% (조회 ${fmt(total)} → ${fmt(fol)}명) — 수익화 조건은 구독자 수가 먼저 막힘. ${CH === 'mongle' ? '영상 끝 구독 안내·재생목록 연속 재생 유지(아동용은 댓글 없음)' : '마지막 CTA·고정 댓글·관련 동영상 유지'}`));
+    const cm = cur.filter(r => (r.comments || 0) > 0);
+    if (cm.length) out.push(li('소통', 't-info', `댓글 있는 영상 ${cm.length}곳 (${cm.slice(0, 4).map(r => `${short(lab(r.ep), 10)} ${PLATFORMS.find(p => p.key === r.platform)?.label}`).join(', ')}) — 답글 확인(승인 범위)`));
+  }
+  document.getElementById('actions').innerHTML = out.join('') || '<li><span class="note">오늘 처리할 항목이 없습니다.</span></li>';
+}
+
+function schedule() {
+  const today = todayStr(), end = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
+  const list = SCHED.filter(s => mine(s) && ((s.date < today && !s.done) || (s.date >= today && s.date <= end)))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const far = SCHED.filter(s => mine(s) && s.date > end && !s.done).sort((a, b) => a.date.localeCompare(b.date));
+  const row = s => {
+    const dd = Math.round((new Date(s.date) - new Date(today)) / 864e5);
+    const when = dd === 0 ? '오늘' : dd < 0 ? `${-dd}일 지남` : `D-${dd}`;
+    return `<li><span class="when">${s.date.slice(5)}<br>${when}</span><span class="${s.done ? 'done' : ''}">${s.done ? '✓ ' : ''}${s.task}</span><span class="who">${s.owner}</span></li>`;
+  };
+  document.getElementById('sched').innerHTML = (list.concat(far.slice(0, 2)).map(row).join('')) || '<li><span class="note">등록된 일정이 없습니다.</span></li>';
+}
+
+// public thresholds (checked 2026-12-10): YouTube YPP, TikTok Creator Rewards. Instagram has no open program: own follower goal.
+const GOALS = {
+  youtube: [
+    { k: 'followers', label: '구독자', goal: 1000 },
+    { k: 'views', label: '쇼츠 조회 (최근 90일)', goal: 10000000, note: '2027-02-01부터 신규 신청은 2,000만 회' },
+  ],
+  tiktok: [
+    { k: 'followers', label: '팔로워', goal: 10000 },
+    { k: 'views', label: '조회 (최근 30일)', goal: 100000, note: '1분 이상 영상만 인정' },
+  ],
+  instagram: [
+    { k: 'followers', label: '팔로워 (자체 목표)', goal: 1000, note: '공개 수익 기준 없음(보너스는 초대 방식) — 팔로워 1,000을 1차 목표로 둠' },
+  ],
+};
+function money(rows, last) {
+  const name = { youtube: 'YouTube 파트너 프로그램 (광고 수익)', tiktok: 'TikTok 크리에이터 리워드', instagram: 'Instagram' };
+  const span = ALL_DATES.length > 1 ? (new Date(last) - new Date(ALL_DATES[0])) / 864e5 : 0;
+  const html = PLATFORMS.map(p => {
+    const acct = rows.find(r => r.date === last && r.platform === p.key && r.ep === 'ALL');
+    const vals = { followers: acct?.followers || 0, views: SERIES[p.key]?.[last] || 0 };
+    const first = { followers: rows.find(r => r.date === ALL_DATES[0] && r.platform === p.key && r.ep === 'ALL')?.followers || 0, views: SERIES[p.key]?.[ALL_DATES[0]] || 0 };
+    return `<div class="row"><b>${name[p.key]}</b>` + GOALS[p.key].map(g => {
+      const v = vals[g.k], pct = Math.min(100, v / g.goal * 100);
+      const rate = span ? (v - first[g.k]) / span : 0;
+      const eta = rate > 0 ? `지금 속도면 약 ${fmt(Math.ceil((g.goal - v) / rate))}일` : '속도는 수집 2일차부터 계산';
+      return `<div class="lbl" style="margin-top:8px">${g.label}<span>${fmt(v)} / ${fmt(g.goal)} (${pct < 0.1 ? pct.toFixed(3) : pct.toFixed(1)}%) · ${eta}</span></div>
+        <div class="bar"><div style="width:${pct}%;background:var(--${p.key})"></div></div>${g.note ? `<p class="note">${g.note}</p>` : ''}`;
+    }).join('') + '</div>';
+  }).join('');
+  document.getElementById('money').innerHTML = html + '<p class="note">기준: YouTube 고객센터(YPP 자격), TikTok 크리에이터 리워드 조건 — 2026-12-10 확인. 채널이 90일 안이라 누적 조회를 90일 조회로 봅니다.</p>';
+}
+
+function notes() {
+  const list = NOTES.filter(mine).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 7);
+  document.getElementById('notes').innerHTML = list.map(n => `<div class="memo"><b>${n.date}</b>${n.text}</div>`).join('') || '<p class="note">아직 메모가 없습니다.</p>';
 }
 
 // episode order: Painted Origins by episode number, 몽글극장 by total views
@@ -344,17 +491,23 @@ function render(ch) {
   document.getElementById('epchartlab').textContent = CH === 'mongle' ? '영상별 조회수 (많은 순)' : '편별 조회수';
   document.getElementById('totaldelta').innerHTML = '';
   document.getElementById('trendnote')?.remove();
-  if (!last) { ['tiles', 'share', 'sharelab', 'epchart', 'chart', 'eps'].forEach(id => document.getElementById(id).innerHTML = '');
+  schedule();
+  notes();
+  actions(rows, last);
+  if (!last) { ['tiles', 'share', 'sharelab', 'epchart', 'chart', 'eps', 'money'].forEach(id => document.getElementById(id).innerHTML = '');
     document.getElementById('total').textContent = '–'; hero(rows, [undefined]); return; }
   hero(rows, ALL_DATES);
   tiles(rows, ALL_DATES);
+  money(rows, last);
   epChart(rows, last);
   chart();
   if (ALL_DATES.length < 2) document.getElementById('legend').insertAdjacentHTML('afterend', '<p class="note" id="trendnote">추이 선은 수집 2일차부터 이어집니다.</p>');
   table(rows, last);
 }
 
-load().then(rows => {
+const getJson = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []);
+Promise.all([load(), getJson('data/schedule.json'), getJson('data/notes.json')]).then(([rows, sched, memo]) => {
+  SCHED = sched; NOTES = memo;
   EVERY = rows.map(r => ({ ...r, channel: r.channel || 'painted' }));
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { history.replaceState(null, '', '#' + b.dataset.ch); render(b.dataset.ch); }));
   document.querySelectorAll('#range button').forEach(b => b.addEventListener('click', () => {
@@ -364,7 +517,7 @@ load().then(rows => {
   }));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => render(CH));
   render(location.hash.slice(1) || 'painted');
-}).catch(() => { document.getElementById('asof').textContent = '데이터 파일을 읽지 못했습니다.'; });
+}).catch(e => { console.error(e); document.getElementById('asof').textContent = '데이터 파일을 읽지 못했습니다.'; });
 </script>
 </body>
 </html>
