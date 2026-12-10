@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painted Origins 성과 대시보드</title>
+<style>
+  :root {
+    --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --up: #006c10; --down: #dc3c3d;
+    --youtube: #257de0; --tiktok: #f47230; --instagram: #00b894;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c;
+      --grid: #303030; --axis: #474747; --up: #53c556; --down: #eb6263;
+      --youtube: #338ced; --tiktok: #e76624; --instagram: #00a888;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 15px/1.5 system-ui, "Segoe UI", "Malgun Gothic", sans-serif; font-variant-numeric: tabular-nums; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 32px 0 12px; }
+  .sub { color: var(--ink2); margin: 0; }
+  .card { background: var(--surface); border-radius: 12px; padding: 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 20px; }
+  .tile .name { display: flex; align-items: center; gap: 8px; color: var(--ink2); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .tile .big { font-size: 32px; font-weight: 700; margin: 4px 0 0; }
+  .tile .meta { color: var(--ink2); font-size: 13px; }
+  .up { color: var(--up); } .down { color: var(--down); }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .controls button { border: 1px solid var(--axis); background: var(--surface); color: var(--ink);
+                     border-radius: 8px; padding: 4px 12px; cursor: pointer; font: inherit; }
+  .controls button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .legend { display: flex; gap: 16px; color: var(--ink2); font-size: 13px; margin-bottom: 4px; }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .chartwrap { position: relative; }
+  svg { display: block; width: 100%; height: auto; }
+  .tip { position: absolute; pointer-events: none; background: var(--surface); color: var(--ink);
+         border: 1px solid var(--axis); border-radius: 8px; padding: 8px 10px; font-size: 13px;
+         box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--grid); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--ink2); font-weight: 600; position: sticky; top: 0; background: var(--surface); }
+  td a { color: inherit; }
+  .scroll { overflow-x: auto; }
+  .empty { color: var(--ink2); padding: 24px 0; text-align: center; }
+  footer { color: var(--ink2); font-size: 13px; margin-top: 32px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Painted Origins 성과 대시보드</h1>
+  <p class="sub" id="asof">데이터를 불러오는 중…</p>
+
+  <section class="tiles" id="tiles" aria-label="플랫폼별 요약"></section>
+
+  <h2>누적 조회수 추이</h2>
+  <div class="card">
+    <div class="controls" id="range" role="group" aria-label="기간">
+      <button data-days="7">7일</button><button data-days="30">30일</button><button data-days="0" aria-pressed="true">전체</button>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="chartwrap"><svg id="chart" viewBox="0 0 1000 320" role="img" aria-label="플랫폼별 누적 조회수 추이"></svg><div class="tip" id="tip"></div></div>
+  </div>
+
+  <h2>편별 최신 수치</h2>
+  <div class="card scroll"><table id="eps"></table></div>
+
+  <footer>
+    매일 오전 9시(PC가 켜져 있을 때)에 YouTube·TikTok·Instagram 공개 화면 수치를 자동으로 모읍니다.
+    원본 데이터: <a href="data/metrics.csv">data/metrics.csv</a>
+  </footer>
+</main>
+<script>
+const PLATFORMS = [
+  { key: 'youtube', label: 'YouTube' },
+  { key: 'tiktok', label: 'TikTok' },
+  { key: 'instagram', label: 'Instagram' },
+];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmt = n => (n == null || isNaN(n)) ? '–' : n.toLocaleString('ko-KR');
+const num = s => (s === '' || s == null) ? null : Number(s);
+
+async function load() {
+  const text = await (await fetch('data/metrics.csv', { cache: 'no-store' })).text();
+  const [head, ...lines] = text.trim().split(/\r?\n/);
+  const cols = head.split(',');
+  return lines.filter(Boolean).map(l => {
+    const v = l.split(','); const r = {};
+    cols.forEach((c, i) => r[c] = v[i]);
+    ['views', 'likes', 'comments', 'shares', 'followers'].forEach(k => r[k] = num(r[k]));
+    return r;
+  });
+}
+
+// total views per platform per date (sum over episodes)
+function series(rows) {
+  const by = {};
+  for (const r of rows) {
+    if (r.ep === 'ALL') continue;
+    by[r.platform] ??= {};
+    by[r.platform][r.date] = (by[r.platform][r.date] || 0) + (r.views || 0);
+  }
+  return by;
+}
+
+function tiles(rows, dates) {
+  const last = dates[dates.length - 1], prev = dates[dates.length - 2];
+  const s = series(rows);
+  const el = document.getElementById('tiles');
+  el.innerHTML = PLATFORMS.map(p => {
+    const now = s[p.key]?.[last], before = prev ? s[p.key]?.[prev] : null;
+    const acct = rows.find(r => r.date === last && r.platform === p.key && r.ep === 'ALL');
+    const d = (now != null && before != null) ? now - before : null;
+    const delta = d == null ? '' : `<span class="${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '▲' : '▼'} ${fmt(Math.abs(d))}</span> 전날 대비`;
+    return `<div class="card tile"><div class="name"><span class="dot" style="background:var(--${p.key})"></span>${p.label} 누적 조회수</div>
+      <p class="big">${fmt(now)}</p>
+      <div class="meta">${delta}</div>
+      <div class="meta">팔로워·구독자 ${fmt(acct?.followers)}</div></div>`;
+  }).join('');
+}
+
+let ALL_DATES = [], SERIES = {}, DAYS = 0;
+function chart() {
+  const svg = document.getElementById('chart'), tip = document.getElementById('tip');
+  let dates = ALL_DATES;
+  if (DAYS) dates = dates.slice(-DAYS);
+  if (!dates.length) { svg.innerHTML = ''; return; }
+  const W = 1000, H = 320, L = 64, R = 110, T = 16, B = 32;
+  const vals = PLATFORMS.flatMap(p => dates.map(d => SERIES[p.key]?.[d]).filter(v => v != null));
+  const max = Math.max(1, ...vals);
+  const step = niceStep(max / 4), top = Math.ceil(max / step) * step;
+  const x = i => dates.length === 1 ? (L + W - R) / 2 : L + i * (W - L - R) / (dates.length - 1);
+  const y = v => T + (H - T - B) * (1 - v / top);
+  let g = '';
+  for (let v = 0; v <= top; v += step) {
+    g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? css('--grid') : css('--axis')}" stroke-width="1"/>`;
+    g += `<text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="${css('--ink2')}">${fmt(v)}</text>`;
+  }
+  const every = Math.max(1, Math.ceil(dates.length / 8));
+  dates.forEach((d, i) => { if (i % every === 0 || i === dates.length - 1)
+    g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="${css('--ink2')}">${d.slice(5)}</text>`; });
+  const ends = [];
+  for (const p of PLATFORMS) {
+    const pts = dates.map((d, i) => [i, SERIES[p.key]?.[d]]).filter(([, v]) => v != null);
+    if (!pts.length) continue;
+    const c = css('--' + p.key);
+    g += `<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" points="${pts.map(([i, v]) => `${x(i)},${y(v)}`).join(' ')}"/>`;
+    const [li, lv] = pts[pts.length - 1];
+    g += `<circle cx="${x(li)}" cy="${y(lv)}" r="4" fill="${c}" stroke="${css('--surface')}" stroke-width="2"/>`;
+    ends.push({ label: p.label, y: y(lv), x: x(li) });
+  }
+  // direct end labels, nudged apart
+  ends.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 16) ends[i].y = ends[i - 1].y + 16;
+  ends.forEach(e => g += `<text x="${e.x + 10}" y="${e.y + 4}" font-size="12" fill="${css('--ink')}">${e.label}</text>`);
+  g += `<line id="cross" y1="${T}" y2="${H - B}" stroke="${css('--axis')}" stroke-width="1" visibility="hidden"/>`;
+  g += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/>`;
+  svg.innerHTML = g;
+  const hit = svg.querySelector('#hit'), cross = svg.querySelector('#cross');
+  hit.addEventListener('mousemove', ev => {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const sx = pt.matrixTransform(svg.getScreenCTM().inverse()).x;
+    const i = dates.length === 1 ? 0 : Math.round((sx - L) / ((W - L - R) / (dates.length - 1)));
+    const d = dates[Math.max(0, Math.min(dates.length - 1, i))];
+    const ci = dates.indexOf(d);
+    cross.setAttribute('x1', x(ci)); cross.setAttribute('x2', x(ci)); cross.setAttribute('visibility', 'visible');
+    tip.innerHTML = `<b>${d}</b><br>` + PLATFORMS.map(p =>
+      `<span class="dot" style="background:var(--${p.key})"></span> ${p.label} ${fmt(SERIES[p.key]?.[d])}`).join('<br>');
+    tip.style.display = 'block';
+    const box = svg.getBoundingClientRect(), px = x(ci) / W * box.width;
+    tip.style.left = Math.min(px + 12, box.width - tip.offsetWidth) + 'px';
+    tip.style.top = '8px';
+  });
+  hit.addEventListener('mouseleave', () => { tip.style.display = 'none'; cross.setAttribute('visibility', 'hidden'); });
+}
+function niceStep(raw) {
+  const p = Math.pow(10, Math.floor(Math.log10(Math.max(raw, 1))));
+  return [1, 2, 5, 10].map(m => m * p).find(s => s >= raw) || p * 10;
+}
+
+function table(rows, last) {
+  const cur = rows.filter(r => r.date === last && r.ep !== 'ALL');
+  const eps = [...new Set(cur.map(r => r.ep))].sort().reverse();
+  const el = document.getElementById('eps');
+  if (!eps.length) { el.innerHTML = '<tr><td class="empty">아직 수집된 데이터가 없습니다.</td></tr>'; return; }
+  const h = `<thead><tr><th>편</th>${PLATFORMS.map(p => `<th>${p.label} 조회</th><th>좋아요</th><th>댓글</th>`).join('')}<th>합계 조회</th></tr></thead>`;
+  const b = eps.map(ep => {
+    let sum = 0;
+    const cells = PLATFORMS.map(p => {
+      const r = cur.find(x => x.ep === ep && x.platform === p.key);
+      if (r?.views != null) sum += r.views;
+      const v = r?.url ? `<a href="${r.url}">${fmt(r.views)}</a>` : fmt(r?.views);
+      return `<td>${v}</td><td>${fmt(r?.likes)}</td><td>${fmt(r?.comments)}</td>`;
+    }).join('');
+    return `<tr><td>${ep.toUpperCase()}</td>${cells}<td><b>${fmt(sum)}</b></td></tr>`;
+  }).join('');
+  el.innerHTML = h + `<tbody>${b}</tbody>`;
+}
+
+load().then(rows => {
+  ALL_DATES = [...new Set(rows.map(r => r.date))].sort();
+  SERIES = series(rows);
+  const last = ALL_DATES[ALL_DATES.length - 1];
+  document.getElementById('asof').textContent = last ? `마지막 수집: ${last} · 수집 ${ALL_DATES.length}일치` : '아직 수집된 데이터가 없습니다.';
+  document.getElementById('legend').innerHTML = PLATFORMS.map(p =>
+    `<span><span class="dot" style="background:var(--${p.key})"></span>${p.label}</span>`).join('');
+  tiles(rows, ALL_DATES);
+  chart();
+  table(rows, last);
+  document.querySelectorAll('#range button').forEach(b => b.addEventListener('click', () => {
+    DAYS = Number(b.dataset.days);
+    document.querySelectorAll('#range button').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    chart();
+  }));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', chart);
+}).catch(() => { document.getElementById('asof').textContent = '데이터 파일을 읽지 못했습니다.'; });
+</script>
+</body>
+</html>
