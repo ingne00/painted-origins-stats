@@ -356,7 +356,7 @@ function table(rows, last) {
   const ver = verdicts(rows, last);
   const el = document.getElementById('eps');
   if (!eps.length) { el.innerHTML = '<tr><td class="empty">아직 수집된 데이터가 없습니다.</td></tr>'; return; }
-  const h = `<thead><tr><th>${CH === 'mongle' ? '영상' : '편'}</th>${PLATFORMS.map(p => `<th>${p.label} 조회</th><th>좋아요</th><th>댓글</th>`).join('')}<th>합계 조회</th><th>전날 대비</th><th>판단</th></tr></thead>`;
+  const h = `<thead><tr><th>${CH === 'mongle' ? '영상' : '편'}</th>${PLATFORMS.map(p => `<th>${p.label} 조회</th><th>좋아요</th><th>댓글</th>`).join('')}<th>합계 조회</th><th>전날 대비</th><th style="text-align:left">판단</th></tr></thead>`;
   const b = eps.map(ep => {
     let sum = 0;
     const cells = PLATFORMS.map(p => {
