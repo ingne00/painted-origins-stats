@@ -74,7 +74,7 @@
         "channel":  "painted",
         "task":  "EP13 아침 게시 (Instagram 아침 게시 가설 시험, 시각은 사용자가 PC 켤 때 지정, 08:30 전 완료 또는 09:10 이후 시작 — 09:00 수집과 겹치지 않게)",
         "owner":  "영상 탭",
-        "done":  false
+        "done":  true
     },
     {
         "date":  "2026-12-12",
@@ -88,7 +88,7 @@
         "channel":  "painted",
         "task":  "TikTok EP02 설명 보완 (하루 1회 수정 제한, EP01은 12/11 완료)",
         "owner":  "영상 탭",
-        "done":  false
+        "done":  true
     },
     {
         "date":  "2026-12-13",
