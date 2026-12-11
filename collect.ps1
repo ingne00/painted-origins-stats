@@ -1,6 +1,8 @@
 ﻿# Daily metrics collector for the Painted Origins + 몽글극장 dashboard (run by Task Scheduler at 09:00).
 # Reads posted URLs from the posting log, asks Aside to read public counts, rewrites today's rows in data/metrics.csv, commits and pushes.
 param([switch]$NoPush)
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$OutputEncoding = [Text.Encoding]::UTF8
 $repo = 'F:\painted-origins-stats'
 $csv = "$repo\data\metrics.csv"
 $runlog = "$repo\collect_log.txt"
@@ -26,6 +28,8 @@ $tasks = [ordered]@{
 $rows = @()
 function Add-Rows($out, $ch, $pl, $idPat, $urlOf) {
   $n = 0
+  $out = $out -replace '\s*ROW\|', "
+ROW|"
   foreach ($m in [regex]::Matches($out, "ROW\|($idPat)\|([\d-]+)\|([\d-]+)\|([\d-]+)\|([\d-]+)(?:\|([^\r\n]*))?")) {
     $ep = $m.Groups[1].Value
     if ($script:rows | Where-Object { $_.channel -eq $ch -and $_.platform -eq $pl -and $_.ep -eq $ep }) { continue }
