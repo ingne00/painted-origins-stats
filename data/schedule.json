@@ -23,9 +23,9 @@
     {
         "date":  "2026-12-11",
         "channel":  "painted",
-        "task":  "YouTube·TikTok 고정 댓글은 앱에서 직접 고정 (웹에 메뉴 없음)",
+        "task":  "TikTok 고정 댓글: 앱에도 고정 메뉴 없음(12/12 확인) → TikTok은 댓글만, 고정 안 함. YouTube·Instagram은 자동 고정",
         "owner":  "사용자",
-        "done":  false
+        "done":  true
     },
     {
         "date":  "2026-12-11",
