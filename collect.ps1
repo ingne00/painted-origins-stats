@@ -40,7 +40,7 @@ ROW|"
   }
   $f = [regex]::Match($out, 'FOLLOWERS\|(\d+)')
   if ($f.Success) { $script:rows += [pscustomobject]@{ date = $today; channel = $ch; platform = $pl; ep = 'ALL'; title = ''; views = ''; likes = ''; comments = ''; shares = ''; followers = $f.Groups[1].Value; url = '' } }
-  $flags = ([regex]::Matches($out, '(STEP_FAILED|IG_BACK|YT_BACK)=\S+') | ForEach-Object { $_.Value }) -join ' '
+  $flags = ([regex]::Matches($out, '(STEP_FAILED|IG_BACK|YT_BACK)=(?>\S+)(?! and stop)') | ForEach-Object { $_.Value }) -join ' '
   Write-Run "$ch $pl : $n videos, followers=$($f.Groups[1].Value) $flags"
 }
 function Invoke-Aside($title, $ask) {
