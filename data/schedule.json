@@ -93,14 +93,14 @@
     {
         "date":  "2026-12-12",
         "channel":  "painted",
-        "task":  "중간 점검: EP12 TikTok 첫날 50회 미만이면 계정 단위 제한으로 보고 대책",
+        "task":  "중간 점검 완료: TikTok 계정 제한 아님(EP12 평균 15.79초로 첫 기준 통과), 팔로우 전환은 여전히 거의 0",
         "owner":  "유튜브 탭",
-        "done":  false
+        "done":  true
     },
     {
         "date":  "2026-12-13",
         "channel":  "painted",
-        "task":  "EP14 게시",
+        "task":  "EP14 게시 (아침, 08:30 전 완료 또는 09:10 이후 시작 — 유튜브 탭 요청)",
         "owner":  "영상 탭",
         "done":  false
     },
@@ -114,7 +114,7 @@
     {
         "date":  "2026-12-14",
         "channel":  "painted",
-        "task":  "EP15 게시",
+        "task":  "EP15 게시 (아침, 08:30 전 완료 또는 09:10 이후 시작 — 유튜브 탭 요청)",
         "owner":  "영상 탭",
         "done":  false
     },
