@@ -18,7 +18,7 @@ foreach ($m in (Select-String -Path $postlog -Pattern '(youtube|tiktok|instagram
   $urls["$($g[1].Value)|$($g[2].Value)"] = $g[3].Value
 }
 
-$rules = 'READ ONLY. Do not like, follow, comment, pin, message, edit or delete anything. If a login screen or password prompt appears, type nothing: print STEP_FAILED=logged_out and stop. Give every number as a plain integer with no commas (convert 1.2K to 1200, 3.4M to 3400000). Use - when a number is not shown.'
+$rules = 'READ ONLY. Do not like, follow, comment, pin, message, edit or delete anything. If a login screen or password prompt appears, type nothing: print STEP_FAILED=<reason> with the reason logged_out, and stop. Give every number as a plain integer with no commas (convert 1.2K to 1200, 3.4M to 3400000). Use - when a number is not shown.'
 $tasks = [ordered]@{
   youtube   = "YouTube Studio for channel 'Painted Origins' (@우하하-w6u). From the Content > Shorts list (and the video page if needed), read views, likes, comments for each video below. Read the channel's subscriber count from the Studio dashboard."
   tiktok    = "TikTok account @user4917629816259. For each video below, read views (from the profile grid) and likes, comments, shares (from the video page). Read the account's follower count from the profile."
@@ -40,7 +40,7 @@ ROW|"
   }
   $f = [regex]::Match($out, 'FOLLOWERS\|(\d+)')
   if ($f.Success) { $script:rows += [pscustomobject]@{ date = $today; channel = $ch; platform = $pl; ep = 'ALL'; title = ''; views = ''; likes = ''; comments = ''; shares = ''; followers = $f.Groups[1].Value; url = '' } }
-  $flags = ([regex]::Matches($out, '(STEP_FAILED|IG_BACK|YT_BACK)=(?>\S+)(?! and stop)') | ForEach-Object { $_.Value }) -join ' '
+  $flags = ([regex]::Matches($out, '(STEP_FAILED|IG_BACK|YT_BACK)=(?!<)\S+') | ForEach-Object { $_.Value } | Select-Object -Unique) -join ' '
   Write-Run "$ch $pl : $n videos, followers=$($f.Groups[1].Value) $flags"
 }
 function Invoke-Aside($title, $ask) {
