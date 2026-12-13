@@ -1,175 +1,170 @@
 [
-    {
-        "date":  "2026-12-14",
-        "channel":  "painted",
-        "task":  "사용자 요청: Instagram 앱 인사이트에서 EP12~14 저장·보내기 수 알려 주기 (웹에서 안 보임)",
-        "owner":  "사용자",
-        "done":  false
-    },
-    {
-        "date":  "2026-12-15",
-        "channel":  "painted",
-        "task":  "EP16 제안에 보내기 유도·다음 편 예고 끝 문구 포함 (IG 고정 3편은 12/13 확인: EP10·EP06·EP03이 이미 고정됨, 웹에는 고정 메뉴 없음 → 그대로 유지)",
-        "owner":  "영상 탭",
-        "done":  false
-    },
-    {
-        "value":  [
-                      {
-                          "date":  "2026-12-10",
-                          "channel":  "painted",
-                          "task":  "TikTok EP01 설명 보완 (clarify_1209.txt 문구)",
-                          "owner":  "영상 탭",
-                          "done":  true
-                      },
-                      {
-                          "date":  "2026-12-10",
-                          "channel":  "painted",
-                          "task":  "EP11 3곳 게시 + 자막 9개 언어 + 고정 댓글",
-                          "owner":  "영상 탭",
-                          "done":  true
-                      },
-                      {
-                          "date":  "2026-12-11",
-                          "channel":  "all",
-                          "task":  "09:00 첫 자동 수집이 돌았는지 확인 (대시보드 \u0027마지막 수집\u0027 날짜)",
-                          "owner":  "영상 탭",
-                          "done":  true
-                      },
-                      {
-                          "date":  "2026-12-11",
-                          "channel":  "mongle",
-                          "task":  "사용자 결정: 몽글극장은 다시 만들 예정 → 작업 보류 (수치 수집만 계속)",
-                          "owner":  "사용자",
-                          "done":  true
-                      },
-                      {
-                          "date":  "2026-12-11",
-                          "channel":  "painted",
-                          "task":  "EP14 TikTok 첫 질문 상자 비침 수정·재렌더, EP13~15 Gemini 점검·QA 기록",
-                          "owner":  "영상 탭",
-                          "done":  true
-                      },
-                      {
-                          "date":  "2026-12-11",
-                          "channel":  "painted",
-                          "task":  "EP12 게시 (시간은 사용자 지정) → 유튜브 탭에 결과 한 줄",
-                          "owner":  "영상 탭",
-                          "done":  true
-                      },
-                      {
-                          "date":  "2026-12-11",
-                          "channel":  "painted",
-                          "task":  "TikTok 고정 댓글: 앱에도 고정 메뉴 없음(12/12 확인) → TikTok은 댓글만, 고정 안 함. YouTube·Instagram은 자동 고정",
-                          "owner":  "사용자",
-                          "done":  true
-                      },
-                      {
-                          "date":  "2026-12-11",
-                          "channel":  "mongle",
-                          "task":  "12/10 정보 개선 반영 확인: 채널 설명·태그 4편·재생목록 2개·제목 검색어 반영 (쇼츠 관련 동영상은 아동용이라 YouTube가 막음)",
-                          "owner":  "영상 탭",
-                          "done":  true
-                      },
-                      {
-                          "date":  "2026-12-11",
-                          "channel":  "painted",
-                          "task":  "EP13~15 Gemini 점검·QA 기록 (TikTok판 재렌더 완료)",
-                          "owner":  "영상 탭",
-                          "done":  true
-                      },
-                      {
-                          "date":  "2026-12-11",
-                          "channel":  "painted",
-                          "task":  "Aside에서 TikTok 다시 로그인 (12/11 오전 로그아웃 확인) — 로그인 후 EP12 TikTok 고정 댓글·EP01/02 설명 보완 진행",
-                          "owner":  "사용자",
-                          "done":  true
-                      },
-                      {
-                          "date":  "2026-12-12",
-                          "channel":  "painted",
-                          "task":  "TikTok EP02 설명 보완 (하루 1회 수정 제한, EP01은 12/11 완료)",
-                          "owner":  "영상 탭",
-                          "done":  true
-                      },
-                      {
-                          "date":  "2026-12-12",
-                          "channel":  "mongle",
-                          "task":  "사용자 요청: 은하수 기차 자장가를 새로 만든 영상으로 교체 (새 BBfHBFsJT-4 공개·아동용·재생목록 2개, 기존 CLv1dasUvCQ 삭제)",
-                          "owner":  "영상 탭",
-                          "done":  true
-                      },
-                      {
-                          "date":  "2026-12-12",
-                          "channel":  "painted",
-                          "task":  "EP13 아침 게시 (Instagram 아침 게시 가설 시험, 시각은 사용자가 PC 켤 때 지정, 08:30 전 완료 또는 09:10 이후 시작 — 09:00 수집과 겹치지 않게)",
-                          "owner":  "영상 탭",
-                          "done":  true
-                      },
-                      {
-                          "date":  "2026-12-12",
-                          "channel":  "painted",
-                          "task":  "중간 점검 완료: TikTok 계정 제한 아님(EP12 평균 15.79초로 첫 기준 통과), 팔로우 전환은 여전히 거의 0",
-                          "owner":  "유튜브 탭",
-                          "done":  true
-                      },
-                      {
-                          "date":  "2026-12-13",
-                          "channel":  "painted",
-                          "task":  "EP14 게시 (10:52~11:11, 09:00 수집이 절전으로 10:09에 밀려 그 뒤에 진행) → 유튜브 탭에 결과 전달 대기(탭 꺼짐)",
-                          "owner":  "영상 탭",
-                          "done":  true
-                      },
-                      {
-                          "date":  "2026-12-14",
-                          "channel":  "painted",
-                          "task":  "TikTok 계정 이름 변경",
-                          "owner":  "유튜브 탭",
-                          "done":  false
-                      },
-                      {
-                          "date":  "2026-12-14",
-                          "channel":  "painted",
-                          "task":  "EP15 게시 (아침, 08:30 전 완료 또는 09:10 이후 시작 — 유튜브 탭 요청)",
-                          "owner":  "영상 탭",
-                          "done":  false
-                      },
-                      {
-                          "date":  "2026-12-15",
-                          "channel":  "painted",
-                          "task":  "EP16 이후 제작 여부 결정 (사용자 승인 필요)",
-                          "owner":  "사용자",
-                          "done":  false
-                      },
-                      {
-                          "date":  "2026-12-16",
-                          "channel":  "painted",
-                          "task":  "실험 판정 (제목·훅·CTA 규칙 6-10 효과)",
-                          "owner":  "유튜브 탭",
-                          "done":  false
-                      },
-                      {
-                          "date":  "2026-12-17",
-                          "channel":  "mongle",
-                          "task":  "[보류] 개선 1주 효과 판정: 노출수·검색 유입이 12/10(노출 26, 조회 1)보다 늘었나",
-                          "owner":  "영상 탭",
-                          "done":  false
-                      },
-                      {
-                          "date":  "2027-01-09",
-                          "channel":  "painted",
-                          "task":  "유지·폐기 판단 (기본값 폐기)",
-                          "owner":  "사용자",
-                          "done":  false
-                      },
-                      {
-                          "date":  "2027-01-20",
-                          "channel":  "mongle",
-                          "task":  "[보류] 실험 판정: 평균 조회 300회 이상 또는 자장가 지속률 50% 이상이면 계속",
-                          "owner":  "사용자",
-                          "done":  false
-                      }
-                  ],
-        "Count":  22
-    }
+  {
+    "date": "2026-12-10",
+    "channel": "painted",
+    "task": "TikTok EP01 설명 보완 (clarify_1209.txt 문구)",
+    "owner": "영상 탭",
+    "done": true
+  },
+  {
+    "date": "2026-12-10",
+    "channel": "painted",
+    "task": "EP11 3곳 게시 + 자막 9개 언어 + 고정 댓글",
+    "owner": "영상 탭",
+    "done": true
+  },
+  {
+    "date": "2026-12-11",
+    "channel": "all",
+    "task": "09:00 첫 자동 수집이 돌았는지 확인 (대시보드 '마지막 수집' 날짜)",
+    "owner": "영상 탭",
+    "done": true
+  },
+  {
+    "date": "2026-12-11",
+    "channel": "mongle",
+    "task": "사용자 결정: 몽글극장은 다시 만들 예정 → 작업 보류 (수치 수집만 계속)",
+    "owner": "사용자",
+    "done": true
+  },
+  {
+    "date": "2026-12-11",
+    "channel": "painted",
+    "task": "EP14 TikTok 첫 질문 상자 비침 수정·재렌더, EP13~15 Gemini 점검·QA 기록",
+    "owner": "영상 탭",
+    "done": true
+  },
+  {
+    "date": "2026-12-11",
+    "channel": "painted",
+    "task": "EP12 게시 (시간은 사용자 지정) → 유튜브 탭에 결과 한 줄",
+    "owner": "영상 탭",
+    "done": true
+  },
+  {
+    "date": "2026-12-11",
+    "channel": "painted",
+    "task": "TikTok 고정 댓글: 앱에도 고정 메뉴 없음(12/12 확인) → TikTok은 댓글만, 고정 안 함. YouTube·Instagram은 자동 고정",
+    "owner": "사용자",
+    "done": true
+  },
+  {
+    "date": "2026-12-11",
+    "channel": "mongle",
+    "task": "12/10 정보 개선 반영 확인: 채널 설명·태그 4편·재생목록 2개·제목 검색어 반영 (쇼츠 관련 동영상은 아동용이라 YouTube가 막음)",
+    "owner": "영상 탭",
+    "done": true
+  },
+  {
+    "date": "2026-12-11",
+    "channel": "painted",
+    "task": "EP13~15 Gemini 점검·QA 기록 (TikTok판 재렌더 완료)",
+    "owner": "영상 탭",
+    "done": true
+  },
+  {
+    "date": "2026-12-11",
+    "channel": "painted",
+    "task": "Aside에서 TikTok 다시 로그인 (12/11 오전 로그아웃 확인) — 로그인 후 EP12 TikTok 고정 댓글·EP01/02 설명 보완 진행",
+    "owner": "사용자",
+    "done": true
+  },
+  {
+    "date": "2026-12-12",
+    "channel": "painted",
+    "task": "TikTok EP02 설명 보완 (하루 1회 수정 제한, EP01은 12/11 완료)",
+    "owner": "영상 탭",
+    "done": true
+  },
+  {
+    "date": "2026-12-12",
+    "channel": "mongle",
+    "task": "사용자 요청: 은하수 기차 자장가를 새로 만든 영상으로 교체 (새 BBfHBFsJT-4 공개·아동용·재생목록 2개, 기존 CLv1dasUvCQ 삭제)",
+    "owner": "영상 탭",
+    "done": true
+  },
+  {
+    "date": "2026-12-12",
+    "channel": "painted",
+    "task": "EP13 아침 게시 (Instagram 아침 게시 가설 시험, 시각은 사용자가 PC 켤 때 지정, 08:30 전 완료 또는 09:10 이후 시작 — 09:00 수집과 겹치지 않게)",
+    "owner": "영상 탭",
+    "done": true
+  },
+  {
+    "date": "2026-12-12",
+    "channel": "painted",
+    "task": "중간 점검 완료: TikTok 계정 제한 아님(EP12 평균 15.79초로 첫 기준 통과), 팔로우 전환은 여전히 거의 0",
+    "owner": "유튜브 탭",
+    "done": true
+  },
+  {
+    "date": "2026-12-13",
+    "channel": "painted",
+    "task": "EP14 게시 (10:52~11:11, 09:00 수집이 절전으로 10:09에 밀려 그 뒤에 진행) → 유튜브 탭에 결과 전달 대기(탭 꺼짐)",
+    "owner": "영상 탭",
+    "done": true
+  },
+  {
+    "date": "2026-12-14",
+    "channel": "painted",
+    "task": "TikTok 계정 이름 변경",
+    "owner": "유튜브 탭",
+    "done": false
+  },
+  {
+    "date": "2026-12-14",
+    "channel": "painted",
+    "task": "EP15 게시 (아침, 08:30 전 완료 또는 09:10 이후 시작 — 유튜브 탭 요청)",
+    "owner": "영상 탭",
+    "done": false
+  },
+  {
+    "date": "2026-12-14",
+    "channel": "painted",
+    "task": "사용자 요청: Instagram 앱 인사이트에서 EP12~14 저장·보내기 수 알려 주기 (웹에서 안 보임)",
+    "owner": "사용자",
+    "done": false
+  },
+  {
+    "date": "2026-12-15",
+    "channel": "painted",
+    "task": "EP16 이후 제작 여부 결정 (사용자 승인 필요)",
+    "owner": "사용자",
+    "done": false
+  },
+  {
+    "date": "2026-12-15",
+    "channel": "painted",
+    "task": "EP16 제안에 보내기 유도·다음 편 예고 끝 문구 포함 (IG 고정 3편은 12/13 확인: EP10·EP06·EP03이 이미 고정됨, 웹에는 고정 메뉴 없음 → 그대로 유지)",
+    "owner": "영상 탭",
+    "done": false
+  },
+  {
+    "date": "2026-12-16",
+    "channel": "painted",
+    "task": "실험 판정 (제목·훅·CTA 규칙 6-10 효과)",
+    "owner": "유튜브 탭",
+    "done": false
+  },
+  {
+    "date": "2026-12-17",
+    "channel": "mongle",
+    "task": "반응 점검: 12/10 정보 개선 1주 뒤 노출·검색 유입 변화 기록 (재제작 중)",
+    "owner": "영상 탭",
+    "done": false
+  },
+  {
+    "date": "2027-01-09",
+    "channel": "painted",
+    "task": "반응 점검: 그동안의 반응을 자료로 정리하고 다음 시도(형식·주제·플랫폼) 결정",
+    "owner": "사용자",
+    "done": false
+  },
+  {
+    "date": "2027-01-20",
+    "channel": "mongle",
+    "task": "반응 점검: 재제작 편의 조회·지속률을 자료로 정리하고 다음 시도 결정",
+    "owner": "사용자",
+    "done": false
+  }
 ]
