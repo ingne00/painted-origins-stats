@@ -263,7 +263,7 @@ function hero(rows, dates) {
   }).join('');
   document.getElementById('totallab').textContent = PLATFORMS.length > 1 ? `${PLATFORMS.length}개 플랫폼 누적 조회` : `${PLATFORMS[0].label} 누적 조회`;
   const days = Math.ceil((new Date(CHANNELS[CH].judge + 'T00:00:00') - new Date()) / 864e5);
-  document.getElementById('dday').textContent = days > 0 ? `판단일(${CHANNELS[CH].judge.slice(5).replace('-', '/')})까지 D-${days}` : '판단일 지남';
+  document.getElementById('dday').textContent = days > 0 ? `반응 점검일(${CHANNELS[CH].judge.slice(5).replace('-', '/')})까지 D-${days}` : '반응 점검일 지남';
 }
 
 function epChart(rows, last) {
