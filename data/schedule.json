@@ -105,6 +105,13 @@
     "done": true
   },
   {
+    "date": "2026-12-13",
+    "channel": "mongle",
+    "task": "IG 실험 파일 준비: 은하수 기차 자장가 세로 88초·표지·캡션 → F:\\Aside\\insta_queue\\MG1_*",
+    "owner": "영상 탭",
+    "done": true
+  },
+  {
     "date": "2026-12-14",
     "channel": "painted",
     "task": "TikTok 계정 이름 변경",
@@ -140,6 +147,13 @@
     "done": false
   },
   {
+    "date": "2026-12-15",
+    "channel": "mongle",
+    "task": "IG 실험 게시: 0goosse0(유아 그림동화 계정) 19:00 예약, 사용자 승인됨",
+    "owner": "인스타그램 탭",
+    "done": false
+  },
+  {
     "date": "2026-12-16",
     "channel": "painted",
     "task": "실험 판정 (제목·훅·CTA 규칙 6-10 효과)",
@@ -150,6 +164,13 @@
     "date": "2026-12-17",
     "channel": "mongle",
     "task": "반응 점검: 12/10 정보 개선 1주 뒤 노출·검색 유입 변화 기록 (재제작 중)",
+    "owner": "영상 탭",
+    "done": false
+  },
+  {
+    "date": "2026-12-17",
+    "channel": "mongle",
+    "task": "IG 실험 48시간 반응(재생·저장·보내기)을 반응 자료로 기록",
     "owner": "영상 탭",
     "done": false
   },
