@@ -93,7 +93,13 @@
   .day.late .d b { color: #dc3c3d; font-size: 16px; }
   .sitem { display: flex; align-items: center; gap: 12px; background: var(--surface); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; }
   .sitem .txt { flex: 1; font-size: 15px; }
-  .sitem.isdone .txt { text-decoration: line-through; color: var(--ink2); }
+  .sitem.isdone .txt { color: var(--ink2); }
+  .sitem .sub { font-size: 13px; color: var(--ink2); margin-top: 4px; }
+  .sitem.sev { border-left: 4px solid #dc3c3d; }
+  .stat { flex: none; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 8px; }
+  .s-done { background: rgba(31,150,90,.14); color: var(--up); } .s-doing { background: rgba(37,125,224,.14); color: #257de0; } .s-open { background: rgba(181,125,0,.14); color: #b57d00; }
+  .ssum { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .donelog { margin-top: 16px; } .donelog summary { cursor: pointer; font-weight: 700; margin-bottom: 8px; }
   .chip { flex: none; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 10px; color: #fff; }
   .o-video { background: #257de0; } .o-yt { background: #6a4ce2; } .o-user { background: #191919; } .o-other { background: #666; }
   .chk-ic { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--axis); display: grid; place-items: center; font-size: 12px; }
@@ -419,7 +425,7 @@ function table(rows, last) {
 let SCHED = [], NOTES = [];
 const todayStr = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const mine = x => x.channel === CH || x.channel === 'all';
-const GROUP = { 지연: 'crit', 오늘: 'crit', 위험: 'crit', 집중: 'grow', 기회: 'grow', 상승: 'grow', 병목: 'chk', 소통: 'chk', 초기: 'chk' };
+const GROUP = { 지연: 'crit', 오늘: 'crit', '진행 중': 'crit', 위험: 'crit', 집중: 'grow', 기회: 'grow', 상승: 'grow', 병목: 'chk', 소통: 'chk', 초기: 'chk' };
 const li = (tag, cls, text, who = '') => ({ tag, cls, text, who, g: GROUP[tag] });
 const OWNER = { '영상 탭': 'o-video', '유튜브 탭': 'o-yt', '사용자': 'o-user' };
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
@@ -427,7 +433,7 @@ const WD = ['일', '월', '화', '수', '목', '금', '토'];
 function actions(rows, last) {
   const today = todayStr(), out = [];
   for (const s of SCHED.filter(s => mine(s) && !s.done && s.date < today)) out.push(li('지연', 't-crit', `${s.date.slice(5).replace('-', '/')} 예정이던 일: ${s.task}`, s.owner));
-  for (const s of SCHED.filter(s => mine(s) && !s.done && s.date === today)) out.push(li('오늘', 't-warn', s.task, s.owner));
+  for (const s of SCHED.filter(s => mine(s) && !s.done && s.date === today)) out.push(li(s.status === '진행 중' ? '진행 중' : '오늘', 't-warn', s.task, s.owner));
   if (last) {
     const cur = rows.filter(r => r.date === last && r.ep !== 'ALL');
     for (const p of PLATFORMS) {
@@ -468,20 +474,33 @@ function actions(rows, last) {
 function schedule() {
   const today = todayStr();
   const list = SCHED.filter(mine).sort((a, b) => a.date.localeCompare(b.date));
-  const late = list.filter(s => s.date < today && !s.done);
-  const ahead = list.filter(s => s.date >= today);
-  const item = s => `<div class="sitem ${s.done ? 'isdone' : ''}"><span class="chk-ic">${s.done ? '✓' : ''}</span><span class="txt">${s.task}</span><span class="chip ${OWNER[s.owner] || 'o-other'}">${s.owner}</span></div>`;
+  const st = s => s.status || (s.done ? '완료' : '남음');
+  const open = list.filter(s => st(s) !== '완료');
+  const late = open.filter(s => s.date < today);
+  const ahead = open.filter(s => s.date >= today);
+  const done = list.filter(s => st(s) === '완료').sort((a, b) => (b.done_date || b.date).localeCompare(a.done_date || a.date));
+  const sev = list.filter(s => s.severity);
+  const STC = { '완료': 's-done', '진행 중': 's-doing', '남음': 's-open' };
+  const stChip = s => `<span class="stat ${STC[st(s)]}">${st(s)}</span>`;
+  const own = s => `<span class="chip ${OWNER[s.owner] || 'o-other'}">${s.owner}</span>`;
+  const sub = s => s.note ? `<div class="sub">${s.note}</div>` : '';
+  const item = s => `<div class="sitem">${stChip(s)}<span class="txt">${s.severity ? '<span class="tag t-crit">심각</span> ' : ''}${s.task}${sub(s)}</span>${own(s)}</div>`;
   const label = d => {
     const dt = new Date(d + 'T00:00:00'), dd = Math.round((dt - new Date(today + 'T00:00:00')) / 864e5);
     return `<b>${d.slice(5).replace('-', '/')} (${WD[dt.getDay()]})</b><span>${dd === 0 ? '오늘' : dd > 0 ? 'D-' + dd : -dd + '일 지남'}</span>`;
   };
-  let html = '';
-  if (late.length) html += `<div class="day late"><div class="d"><b>지난 미완료 ${late.length}건</b><span>먼저 처리</span></div><div>${late.map(s => `<div class="sitem"><span class="chk-ic"></span><span class="txt"><span class="tag t-crit">${s.date.slice(5).replace('-', '/')}</span> ${s.task}</span><span class="chip ${OWNER[s.owner] || 'o-other'}">${s.owner}</span></div>`).join('')}</div></div>`;
+  const cnt = k => list.filter(s => st(s) === k).length;
+  let html = `<div class="ssum"><span class="stat s-done">완료 ${cnt('완료')}</span><span class="stat s-doing">진행 중 ${cnt('진행 중')}</span><span class="stat s-open">남음 ${cnt('남음')}</span><span class="note">완료는 확인까지 끝난 것만, 날짜와 증거를 함께 적습니다. 완료 항목은 아래 남은 일에서 빠집니다.</span></div>`;
+  if (sev.length) html += `<h3>🔴 심각 문제 · 검수 결과</h3>` + sev.map(s => `<div class="sitem sev">${stChip(s)}<span class="txt">${s.task}<div class="sub"><b>검수</b> ${s.review || '검수 전'}</div>${s.evidence ? `<div class="sub"><b>증거</b> ${s.done_date ? s.done_date.slice(5).replace('-', '/') + ' · ' : ''}${s.evidence}</div>` : ''}</span>${own(s)}</div>`).join('');
+  html += `<h3>남은 일</h3>`;
+  if (late.length) html += `<div class="day late"><div class="d"><b>지난 미완료 ${late.length}건</b><span>먼저 처리</span></div><div>${late.map(s => `<div class="sitem">${stChip(s)}<span class="txt"><span class="tag t-crit">${s.date.slice(5).replace('-', '/')}</span> ${s.severity ? '<span class="tag t-crit">심각</span> ' : ''}${s.task}${sub(s)}</span>${own(s)}</div>`).join('')}</div></div>`;
   const days = [...new Set(ahead.map(s => s.date))];
   html += days.map(d => `<div class="day ${d === today ? 'today' : ''}"><div class="d">${label(d)}</div><div>${ahead.filter(s => s.date === d).map(item).join('')}</div></div>`).join('');
-  html += `<div class="legend3">담당: <span class="chip o-video">영상 탭</span><span class="chip o-yt">유튜브 탭</span><span class="chip o-user">사용자</span> · 완료 표시는 작업할 때 영상 탭이 갱신합니다.</div>`;
-  document.getElementById('sched').innerHTML = html || '<p class="note">등록된 일정이 없습니다.</p>';
-  const n = late.length + ahead.filter(s => s.date === today && !s.done).length;
+  if (!open.length) html += '<p class="note">남은 일이 없습니다.</p>';
+  if (done.length) html += `<details class="donelog"><summary>✅ 완료 기록 ${done.length}건 (날짜 · 증거)</summary>${done.map(s => `<div class="sitem isdone">${stChip(s)}<span class="txt">${s.task}<div class="sub"><b>${(s.done_date || s.date).slice(5).replace('-', '/')}</b> ${s.evidence || '증거 기록 없음'}</div></span>${own(s)}</div>`).join('')}</details>`;
+  html += `<div class="legend3">담당: <span class="chip o-video">영상 탭</span><span class="chip o-yt">유튜브 탭</span><span class="chip o-user">사용자</span> · 상태는 작업할 때 영상 탭이 갱신합니다.</div>`;
+  document.getElementById('sched').innerHTML = html;
+  const n = late.length + ahead.filter(s => s.date === today).length;
   document.getElementById('schedcnt').textContent = n || '';
 }
 // public thresholds (checked 2026-12-10): YouTube YPP, TikTok Creator Rewards. Instagram has no open program: own follower goal.

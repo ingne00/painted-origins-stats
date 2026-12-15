@@ -4,195 +4,354 @@
   "channel": "painted",
   "task": "TikTok EP01 설명 보완 (clarify_1209.txt 문구)",
   "owner": "영상 탭",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-10",
+  "evidence": "12/11 대표 메모: EP01 설명 정정 완료"
  },
  {
   "date": "2026-12-10",
   "channel": "painted",
   "task": "EP11 3곳 게시 + 자막 9개 언어 + 고정 댓글",
   "owner": "영상 탭",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-10",
+  "evidence": "12/11 메모: EP11 24시간 수치(TikTok 208·YouTube 70·Instagram 29회)"
  },
  {
   "date": "2026-12-11",
   "channel": "all",
   "task": "09:00 첫 자동 수집이 돌았는지 확인 (대시보드 '마지막 수집' 날짜)",
   "owner": "영상 탭",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-11",
+  "evidence": "metrics.csv에 12/11부터 12/15까지 매일 수집 행 있음"
  },
  {
   "date": "2026-12-11",
   "channel": "mongle",
   "task": "사용자 결정: 몽글극장은 다시 만들 예정 → 작업 보류 (수치 수집만 계속)",
   "owner": "사용자",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-11",
+  "evidence": "사용자 결정(12/11 대표 메모)"
  },
  {
   "date": "2026-12-11",
   "channel": "painted",
   "task": "EP14 TikTok 첫 질문 상자 비침 수정·재렌더, EP13~15 Gemini 점검·QA 기록",
   "owner": "영상 탭",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-11",
+  "evidence": "12/11 메모: EP13~15 TikTok판 재렌더·Gemini 점검"
  },
  {
   "date": "2026-12-11",
   "channel": "painted",
   "task": "EP12 게시 (시간은 사용자 지정) → 유튜브 탭에 결과 한 줄",
   "owner": "영상 탭",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-11",
+  "evidence": "12/11 메모: 08:45~09:10 3곳 게시"
  },
  {
   "date": "2026-12-11",
   "channel": "painted",
   "task": "TikTok 고정 댓글: 앱에도 고정 메뉴 없음(12/12 확인) → TikTok은 댓글만, 고정 안 함. YouTube·Instagram은 자동 고정",
   "owner": "사용자",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-11",
+  "evidence": "12/12 앱 확인: 고정 메뉴 없음 → 댓글만"
  },
  {
   "date": "2026-12-11",
   "channel": "mongle",
   "task": "12/10 정보 개선 반영 확인: 채널 설명·태그 4편·재생목록 2개·제목 검색어 반영 (쇼츠 관련 동영상은 아동용이라 YouTube가 막음)",
   "owner": "영상 탭",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-11",
+  "evidence": "12/11 Studio 확인(채널 설명·태그 4편·재생목록 2개)"
  },
  {
   "date": "2026-12-11",
   "channel": "painted",
   "task": "EP13~15 Gemini 점검·QA 기록 (TikTok판 재렌더 완료)",
   "owner": "영상 탭",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-11",
+  "evidence": "12/11 QA 기록"
  },
  {
   "date": "2026-12-11",
   "channel": "painted",
   "task": "Aside에서 TikTok 다시 로그인 (12/11 오전 로그아웃 확인) — 로그인 후 EP12 TikTok 고정 댓글·EP01/02 설명 보완 진행",
   "owner": "사용자",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-11",
+  "evidence": "12/12 EP13 TikTok 댓글 게시 성공(로그인 유지 확인)"
  },
  {
   "date": "2026-12-12",
   "channel": "painted",
   "task": "TikTok EP02 설명 보완 (하루 1회 수정 제한, EP01은 12/11 완료)",
   "owner": "영상 탭",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-12",
+  "evidence": "12/12 EP02 설명 수정"
  },
  {
   "date": "2026-12-12",
   "channel": "mongle",
   "task": "사용자 요청: 은하수 기차 자장가를 새로 만든 영상으로 교체 (새 BBfHBFsJT-4 공개·아동용·재생목록 2개, 기존 CLv1dasUvCQ 삭제)",
   "owner": "영상 탭",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-12",
+  "evidence": "새 영상 BBfHBFsJT-4 수집 중, 기존 CLv1dasUvCQ 삭제"
  },
  {
   "date": "2026-12-12",
   "channel": "painted",
   "task": "EP13 아침 게시 (Instagram 아침 게시 가설 시험, 시각은 사용자가 PC 켤 때 지정, 08:30 전 완료 또는 09:10 이후 시작 — 09:00 수집과 겹치지 않게)",
   "owner": "영상 탭",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-12",
+  "evidence": "12/12 08:09~08:15 3곳 게시"
  },
  {
   "date": "2026-12-12",
   "channel": "painted",
   "task": "중간 점검 완료: TikTok 계정 제한 아님(EP12 평균 15.79초로 첫 기준 통과), 팔로우 전환은 여전히 거의 0",
   "owner": "유튜브 탭",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-12",
+  "evidence": "12/12 유튜브 탭 점검 메모"
  },
  {
   "date": "2026-12-13",
   "channel": "painted",
   "task": "EP14 게시 (10:52~11:11, 09:00 수집이 절전으로 10:09에 밀려 그 뒤에 진행) → 유튜브 탭에 결과 전달 대기(탭 꺼짐)",
   "owner": "영상 탭",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-13",
+  "evidence": "12/13 메모에 3곳 URL"
  },
  {
   "date": "2026-12-13",
   "channel": "mongle",
   "task": "IG 실험 파일 준비: 은하수 기차 자장가 세로 88초·표지·캡션 → F:\\Aside\\insta_queue\\MG1_*",
   "owner": "영상 탭",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-13",
+  "evidence": "F:\\Aside\\insta_queue\\MG1_* 파일 3개"
  },
  {
   "date": "2026-12-13",
   "channel": "mongle",
   "task": "한글 공부 1편 ㄱ 게시 (퀴즈 오류 수정·AI 나레이션·썸네일·자막·새 재생목록)",
   "owner": "영상 탭",
-  "done": true
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-13",
+  "evidence": "fk4Qk4gc1j4 공개(이후 12/13 밤 Leda 목소리판 7DT7bB4OBrQ로 교체)"
  },
  {
   "date": "2026-12-14",
   "channel": "painted",
   "task": "TikTok 계정 이름 변경",
   "owner": "유튜브 탭",
-  "done": false
+  "done": false,
+  "status": "남음",
+  "note": "유튜브 탭 담당, 영상 탭에서는 완료를 확인하지 못함"
  },
  {
   "date": "2026-12-14",
   "channel": "painted",
   "task": "EP15 게시 (아침, 08:30 전 완료 또는 09:10 이후 시작 — 유튜브 탭 요청)",
   "owner": "영상 탭",
-  "done": false
+  "done": false,
+  "status": "남음",
+  "note": "metrics.csv에 EP15가 없어 미게시로 판단(12/16 확인). YouTube·Instagram판은 있고 TikTok판이 남음 → 게시 시각은 사용자 지정"
  },
  {
   "date": "2026-12-14",
   "channel": "painted",
   "task": "사용자 요청: Instagram 앱 인사이트에서 EP12~14 저장·보내기 수 알려 주기 (웹에서 안 보임)",
   "owner": "사용자",
-  "done": false
+  "done": false,
+  "status": "남음",
+  "note": "웹에서 안 보여 사용자 앱 확인 필요"
  },
  {
   "date": "2026-12-15",
   "channel": "painted",
   "task": "EP16 이후 제작 여부 결정 (사용자 승인 필요)",
   "owner": "사용자",
-  "done": false
+  "done": false,
+  "status": "남음"
  },
  {
   "date": "2026-12-15",
   "channel": "painted",
   "task": "EP16 제안에 보내기 유도·다음 편 예고 끝 문구 포함 (IG 고정 3편은 12/13 확인: EP10·EP06·EP03이 이미 고정됨, 웹에는 고정 메뉴 없음 → 그대로 유지)",
   "owner": "영상 탭",
-  "done": false
+  "done": false,
+  "status": "남음",
+  "note": "EP16 제작 여부(사용자 결정) 뒤에 진행"
  },
  {
   "date": "2026-12-15",
   "channel": "mongle",
   "task": "IG 실험 게시: 0goosse0(유아 그림동화 계정) 19:00 예약, 사용자 승인됨",
   "owner": "인스타그램 탭",
-  "done": false
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-15",
+  "evidence": "인스타그램 탭 인수인계 12/16: MG1을 0goosse0에 게시(48시간 반응은 12/18 측정)"
  },
  {
   "date": "2026-12-16",
   "channel": "painted",
   "task": "실험 판정 (제목·훅·CTA 규칙 6-10 효과)",
   "owner": "유튜브 탭",
-  "done": false
+  "done": false,
+  "status": "남음"
  },
  {
   "date": "2026-12-17",
   "channel": "mongle",
   "task": "반응 점검: 12/10 정보 개선 1주 뒤 노출·검색 유입 변화 기록 (재제작 중)",
   "owner": "영상 탭",
-  "done": false
+  "done": false,
+  "status": "남음"
  },
  {
   "date": "2026-12-17",
   "channel": "mongle",
   "task": "IG 실험 48시간 반응(재생·저장·보내기)을 반응 자료로 기록",
   "owner": "영상 탭",
-  "done": false
+  "done": false,
+  "status": "남음",
+  "note": "MG1 48시간은 12/17 22:01 → 12/18 10:00 측정에 잡힘(인스타그램 탭이 전달)"
  },
  {
   "date": "2027-01-09",
   "channel": "painted",
   "task": "반응 점검: 그동안의 반응을 자료로 정리하고 다음 시도(형식·주제·플랫폼) 결정",
   "owner": "사용자",
-  "done": false
+  "done": false,
+  "status": "남음"
  },
  {
   "date": "2027-01-20",
   "channel": "mongle",
   "task": "반응 점검: 재제작 편의 조회·지속률을 자료로 정리하고 다음 시도 결정",
   "owner": "사용자",
+  "done": false,
+  "status": "남음"
+ },
+ {
+  "date": "2026-12-13",
+  "channel": "mongle",
+  "task": "한글 공부 1·2편 목소리를 Gemini Leda로 교체 (1편 7DT7bB4OBrQ, 2편 yJ74FnFLupY, 옛 영상은 사용자 승인 후 삭제)",
+  "owner": "영상 탭",
+  "status": "완료",
+  "done_date": "2026-12-13",
+  "evidence": "12/13 대표 메모·인수인계 §6, 두 영상 공개 수집 중",
+  "done": true
+ },
+ {
+  "date": "2026-12-14",
+  "channel": "mongle",
+  "task": "한글 공부 3편 ㄷ 게시 (3M6RTxEgFjs)",
+  "owner": "영상 탭",
+  "status": "완료",
+  "done_date": "2026-12-14",
+  "evidence": "25줄 받아쓰기 대조 통과, -14.0 LUFS, oembed 공개, 커밋 1fe2247e",
+  "done": true
+ },
+ {
+  "date": "2026-12-14",
+  "channel": "mongle",
+  "task": "영상동화 2편 게시: 파도 등대의 작은 고래 (WKdUWAPg8mY), 엔진과 별빛 (뒤에 수정본으로 교체)",
+  "owner": "영상 탭",
+  "status": "완료",
+  "done_date": "2026-12-14",
+  "evidence": "대본 받아쓰기 대조 통과, 새 재생목록 「잠자리 영상동화 | 몽글극장」, 커밋 1fe2247e",
+  "done": true
+ },
+ {
+  "date": "2026-12-15",
+  "channel": "mongle",
+  "task": "[사용자 지적] 엔진과 별빛: 계속 나는 치칙 소리, 할머니 얼굴이 바뀜, 장갑에 손가락이 보임",
+  "owner": "영상 탭",
+  "status": "완료",
+  "severity": "심각",
+  "done_date": "2026-12-15",
+  "evidence": "새 영상 gDAIu74tm6o 공개, 옛 영상 jGBHLErIJWA 영구 삭제(oembed 403), 커밋 d59eba41·91f70f71",
+  "review": "원인: 낭독 원본(3.8-flash-lite)이 묶음마다 21~27샘플 찢어짐, 피클 원본 33·42번 장면 그림 오류. 수정: 2.5-flash로 낭독 전체 재생성, float 믹스, 33·42번은 29·41번 그림 확대로 교체. 검수: 찢어진 샘플 0, 피크 -3.8 dBFS, -14.2 LUFS, 49줄 모두 받아쓰기 대조 통과, 교체 장면 4곳 접촉 시트로 디졸브 확인.",
+  "done": true
+ },
+ {
+  "date": "2026-12-15",
+  "channel": "mongle",
+  "task": "한글 공부 4편 ㄹ (-XcexT3kP-A)·5편 ㅁ (1khD6I4V0vk) 게시",
+  "owner": "영상 탭",
+  "status": "완료",
+  "done_date": "2026-12-15",
+  "evidence": "25줄씩 받아쓰기 대조, 음높이 ㄷ 이하, -13.9 LUFS·피크 -3.9 dBTP, oembed 공개·재생목록 1~5편 순, 커밋 8c41dd4d·4b1c4fdf",
+  "done": true
+ },
+ {
+  "date": "2026-12-16",
+  "channel": "mongle",
+  "task": "한글 공부 6편 ㅂ 게시: 낭독 앞 13줄 완료, 뒤 12줄은 TTS 하루 한도로 17시 이후 생성",
+  "owner": "영상 탭",
+  "status": "진행 중",
+  "note": "STT가 \"비읍\"을 \"피읖\"으로 받아 적은 곳이 있어 다시 확인하고, 의심되면 낭독 전체를 새로 만듦",
+  "done": false
+ },
+ {
+  "date": "2026-12-14",
+  "channel": "toonminute",
+  "task": "TM02 본편 C0vE9OIRl28 + 쇼츠 autY-qGIJ9Q 게시, 쇼츠 관련 동영상=본편",
+  "owner": "영상 탭",
+  "status": "완료",
+  "done_date": "2026-12-14",
+  "evidence": "VERIFY ok, 커밋 808a74e6·b0063ba8",
+  "done": true
+ },
+ {
+  "date": "2026-12-15",
+  "channel": "toonminute",
+  "task": "TM03 본편 wE7bxtLfZFI + 쇼츠 5FiqOAAlN5k + Instagram 0deerr0 릴스 게시",
+  "owner": "영상 탭",
+  "status": "완료",
+  "done_date": "2026-12-15",
+  "evidence": "공개·검사 문제 없음·관련 동영상 연결 VERIFY ok, IG_BACK=0goosse0, 커밋 63e9c603·d59eba41",
+  "done": true
+ },
+ {
+  "date": "2026-12-16",
+  "channel": "toonminute",
+  "task": "Instagram 0deerr0 팔로워 수 수집: 수집기가 0으로 기록(metrics.csv ALL 행) → 인스타그램 대시보드에 ? 로 보임",
+  "owner": "영상 탭",
+  "status": "남음",
+  "note": "데이터 위치: F:\\painted-origins-stats\\data\\metrics.csv, channel=toonminute, platform=instagram (열: date,channel,platform,ep,title,views,likes,comments,shares,followers,url)",
   "done": false
  }
 ]
