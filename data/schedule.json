@@ -350,8 +350,8 @@
   "channel": "toonminute",
   "task": "Instagram 0deerr0 팔로워 수 수집: 수집기가 0으로 기록(metrics.csv ALL 행) → 인스타그램 대시보드에 ? 로 보임",
   "owner": "영상 탭",
-  "status": "남음",
-  "note": "데이터 위치: F:\\painted-origins-stats\\data\\metrics.csv, channel=toonminute, platform=instagram (열: date,channel,platform,ep,title,views,likes,comments,shares,followers,url)",
+  "status": "진행 중",
+  "note": "12/16 원인: 수집 지시가 모호해 0으로 읽음(인스타 탭 확인 실제 1명). 수집 지시를 프로필 머리글 숫자 읽기로 고쳐 시험 실행 → FOLLOWERS|1 (머리글 \"게시물 3 팔로워 1 팔로우 0\"). 12/16 09:00 수집에서 1 이상이 들어오면 완료로 바꿈. 데이터 위치: F:\\painted-origins-stats\\data\\metrics.csv, channel=toonminute, platform=instagram",
   "done": false
  }
 ]
