@@ -183,6 +183,7 @@
 
   <h2>편별 최신 수치</h2>
   <div class="card scroll"><table id="eps"></table></div>
+  <p class="note">판단 기준: 반응률(좋아요+댓글÷조회) 3% 이상 = 반응 좋음, 조회 200 이상이면서 1.5% 미만 = 훅·CTA 점검, 그 사이 = 보통, 조회 100 미만 = 표본 적음. 48시간 판정은 마지막 플랫폼에 게시한 뒤 48시간이 지나 처음 수집한 값으로 정하고 바꾸지 않습니다.</p>
   </section>
 
   <footer>
@@ -404,7 +405,7 @@ function table(rows, last) {
   const ver = verdicts(rows, last);
   const el = document.getElementById('eps');
   if (!eps.length) { el.innerHTML = '<tr><td class="empty">아직 수집된 데이터가 없습니다.</td></tr>'; return; }
-  const h = `<thead><tr><th>${CH !== 'painted' ? '영상' : '편'}</th>${PLATFORMS.map(p => `<th>${p.label} 조회</th><th>좋아요</th><th>댓글</th>`).join('')}<th>합계 조회</th><th>전날 대비</th><th style="text-align:left">판단</th></tr></thead>`;
+  const h = `<thead><tr><th>${CH !== 'painted' ? '영상' : '편'}</th>${PLATFORMS.map(p => `<th>${p.label} 조회</th><th>좋아요</th><th>댓글</th>`).join('')}<th>합계 조회</th><th>전날 대비</th><th style="text-align:left">판단 (최근 값)</th>${CH === 'painted' ? '<th style="text-align:left">48시간 판정</th>' : ''}</tr></thead>`;
   const b = eps.map(ep => {
     let sum = 0;
     const cells = PLATFORMS.map(p => {
@@ -415,14 +416,16 @@ function table(rows, last) {
     }).join('');
     const before = prev ? prev.filter(r => r.ep === ep).reduce((a, r) => a + (r.views || 0), 0) : null;
     const d = before == null ? '–' : `<span class="${sum - before >= 0 ? 'up' : 'down'}">${sum - before >= 0 ? '+' : ''}${fmt(sum - before)}</span>`;
-    const badges = (ver[ep] || []).map(x => `<span class="tag badge ${x.c}">${x.t}</span>`).join(' ') || '–';
-    return `<tr><td>${lab(ep)}</td>${cells}<td><b>${fmt(sum)}</b></td><td>${d}</td><td style="text-align:left">${badges}</td></tr>`;
+    const badges = (ver[ep] || []).map(x => `<span class="tag badge ${x.c}">${x.t}</span>`).join(' ') || (sum >= 100 ? '보통' : '표본 적음');
+    const j = V48[ep], jc = { '반응 좋음': 't-good', '훅·CTA 점검': 't-warn' }[j?.verdict] || 't-info';
+    const v48 = CH !== 'painted' ? '' : `<td style="text-align:left;white-space:nowrap">${j ? `<span class="tag badge ${jc}">${j.verdict}</span> ${fmt(j.views)}회 · 반응 ${j.rate}%<br><small>(${j.measured.slice(5, 10).replace('-', '/')} 값, 게시 ${j.hours}시간 뒤)</small>` : '48시간 전'}</td>`;
+    return `<tr><td>${lab(ep)}</td>${cells}<td><b>${fmt(sum)}</b></td><td>${d}</td><td style="text-align:left">${badges}</td>${v48}</tr>`;
   }).join('');
   el.innerHTML = h + `<tbody>${b}</tbody>`;
 }
 
 // ---- management layer: actions, schedule, monetization, memos ----
-let SCHED = [], NOTES = [];
+let SCHED = [], NOTES = [], V48 = {};
 const todayStr = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const mine = x => x.channel === CH || x.channel === 'all';
 const GROUP = { 지연: 'crit', 오늘: 'crit', '진행 중': 'crit', 위험: 'crit', 집중: 'grow', 기회: 'grow', 상승: 'grow', 병목: 'chk', 소통: 'chk', 초기: 'chk' };
@@ -590,8 +593,8 @@ function render(ch) {
 }
 
 const getJson = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []);
-Promise.all([load(), getJson('data/schedule.json'), getJson('data/notes.json')]).then(([rows, sched, memo]) => {
-  SCHED = sched; NOTES = memo;
+Promise.all([load(), getJson('data/schedule.json'), getJson('data/notes.json'), getJson('data/verdict48.json')]).then(([rows, sched, memo, v48]) => {
+  SCHED = sched; NOTES = memo; V48 = v48;
   EVERY = rows.map(r => ({ ...r, channel: r.channel || 'painted' }));
   const go = () => history.replaceState(null, '', `#${CH}/${VIEW}`);
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { render(b.dataset.ch); go(); }));

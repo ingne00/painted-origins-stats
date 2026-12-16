@@ -1,0 +1,184 @@
+{
+ "ep01": {
+  "posted": "2026-12-08 12:43",
+  "measured": "2026-12-10 22:59",
+  "hours": 58,
+  "views": 1730,
+  "by": {
+   "youtube": 1389,
+   "tiktok": 142,
+   "instagram": 199
+  },
+  "rate": 3.24,
+  "verdict": "반응 좋음"
+ },
+ "ep02": {
+  "posted": "2026-12-08 12:45",
+  "measured": "2026-12-10 22:59",
+  "hours": 58,
+  "views": 526,
+  "by": {
+   "youtube": 194,
+   "tiktok": 313,
+   "instagram": 19
+  },
+  "rate": 3.04,
+  "verdict": "반응 좋음"
+ },
+ "ep03": {
+  "posted": "2026-12-08 12:49",
+  "measured": "2026-12-10 22:59",
+  "hours": 58,
+  "views": 1955,
+  "by": {
+   "youtube": 548,
+   "tiktok": 155,
+   "instagram": 1252
+  },
+  "rate": 3.68,
+  "verdict": "반응 좋음"
+ },
+ "ep04": {
+  "posted": "2026-12-08 22:00",
+  "measured": "2026-12-10 22:59",
+  "hours": 49,
+  "views": 285,
+  "by": {
+   "youtube": 12,
+   "tiktok": 161,
+   "instagram": 112
+  },
+  "rate": 1.05,
+  "verdict": "훅·CTA 점검"
+ },
+ "ep05": {
+  "posted": "2026-12-08 22:53",
+  "measured": "2026-12-10 22:59",
+  "hours": 48,
+  "views": 349,
+  "by": {
+   "youtube": 6,
+   "tiktok": 205,
+   "instagram": 138
+  },
+  "rate": 1.72,
+  "verdict": "보통"
+ },
+ "ep06": {
+  "posted": "2026-12-09 08:19",
+  "measured": "2026-12-11 09:52",
+  "hours": 50,
+  "views": 1583,
+  "by": {
+   "youtube": 8,
+   "tiktok": 241,
+   "instagram": 1334
+  },
+  "rate": 2.34,
+  "verdict": "보통"
+ },
+ "ep07": {
+  "posted": "2026-12-09 09:02",
+  "measured": "2026-12-11 09:52",
+  "hours": 49,
+  "views": 1184,
+  "by": {
+   "youtube": 5,
+   "tiktok": 0,
+   "instagram": 1179
+  },
+  "rate": 2.96,
+  "verdict": "보통"
+ },
+ "ep08": {
+  "posted": "2026-12-09 09:21",
+  "measured": "2026-12-11 09:52",
+  "hours": 49,
+  "views": 436,
+  "by": {
+   "youtube": 49,
+   "tiktok": 0,
+   "instagram": 387
+  },
+  "rate": 1.83,
+  "verdict": "보통"
+ },
+ "ep09": {
+  "posted": "2026-12-09 09:42",
+  "measured": "2026-12-11 09:52",
+  "hours": 48,
+  "views": 256,
+  "by": {
+   "youtube": 66,
+   "tiktok": 0,
+   "instagram": 190
+  },
+  "rate": 3.12,
+  "verdict": "반응 좋음"
+ },
+ "ep10": {
+  "posted": "2026-12-09 10:10",
+  "measured": "2026-12-12 09:15",
+  "hours": 71,
+  "views": 2078,
+  "by": {
+   "youtube": 860,
+   "tiktok": 0,
+   "instagram": 1218
+  },
+  "rate": 1.78,
+  "verdict": "보통"
+ },
+ "ep11": {
+  "posted": "2026-12-10 20:57",
+  "measured": "2026-12-13 11:04",
+  "hours": 62,
+  "views": 1038,
+  "by": {
+   "youtube": 81,
+   "tiktok": 927,
+   "instagram": 30
+  },
+  "rate": 2.41,
+  "verdict": "보통"
+ },
+ "ep12": {
+  "posted": "2026-12-11 09:10",
+  "measured": "2026-12-13 11:04",
+  "hours": 50,
+  "views": 2235,
+  "by": {
+   "youtube": 320,
+   "tiktok": 714,
+   "instagram": 1201
+  },
+  "rate": 2.55,
+  "verdict": "보통"
+ },
+ "ep13": {
+  "posted": "2026-12-12 08:15",
+  "measured": "2026-12-14 22:05",
+  "hours": 62,
+  "views": 1154,
+  "by": {
+   "youtube": 514,
+   "tiktok": 379,
+   "instagram": 261
+  },
+  "rate": 1.65,
+  "verdict": "보통"
+ },
+ "ep14": {
+  "posted": "2026-12-13 11:02",
+  "measured": "2026-12-15 22:28",
+  "hours": 59,
+  "views": 1300,
+  "by": {
+   "youtube": 666,
+   "tiktok": 515,
+   "instagram": 119
+  },
+  "rate": 2.08,
+  "verdict": "보통"
+ }
+}
