@@ -170,13 +170,13 @@
   "evidence": "fk4Qk4gc1j4 공개(이후 12/13 밤 Leda 목소리판 7DT7bB4OBrQ로 교체)"
  },
  {
-  "date": "2026-12-14",
+  "date": "2026-12-17",
   "channel": "painted",
-  "task": "TikTok 계정 이름 변경",
+  "task": "TikTok 표시 이름을 Painted Origins로 맞추기 (@핸들은 그대로)",
   "owner": "유튜브 탭",
   "done": false,
   "status": "남음",
-  "note": "유튜브 탭 담당, 영상 탭에서는 완료를 확인하지 못함"
+  "note": "원래 예정 12/14. 지금 이름을 조회해 확인한 뒤, 다르면 사용자 승인을 받아 변경"
  },
  {
   "date": "2026-12-14",
@@ -190,30 +190,22 @@
   "evidence": "YouTube VrJQjh_tDHs · TikTok 7719895989699562773 · Instagram DhAvszdhQJK (post_log.txt 12/16 22:25~22:49)"
  },
  {
-  "date": "2026-12-14",
+  "date": "2026-12-18",
   "channel": "painted",
   "task": "사용자 요청: Instagram 앱 인사이트에서 EP12~14 저장·보내기 수 알려 주기 (웹에서 안 보임)",
   "owner": "사용자",
   "done": false,
   "status": "남음",
-  "note": "웹에서 안 보여 사용자 앱 확인 필요"
+  "note": "원래 예정 12/14. 웹에서 안 보여 사용자가 앱에서 확인해야 함. 급하지 않음: 없어도 EP16 결정 가능"
  },
  {
-  "date": "2026-12-15",
+  "date": "2026-12-17",
   "channel": "painted",
-  "task": "EP16 이후 제작 여부 결정 (사용자 승인 필요)",
+  "task": "EP16 이후 제작 여부 결정 (사용자 승인 필요). 승인되면 영상 탭이 보내기 유도·다음 편 예고 끝 문구를 넣어 제안",
   "owner": "사용자",
   "done": false,
-  "status": "남음"
- },
- {
-  "date": "2026-12-15",
-  "channel": "painted",
-  "task": "EP16 제안에 보내기 유도·다음 편 예고 끝 문구 포함 (IG 고정 3편은 12/13 확인: EP10·EP06·EP03이 이미 고정됨, 웹에는 고정 메뉴 없음 → 그대로 유지)",
-  "owner": "영상 탭",
-  "done": false,
   "status": "남음",
-  "note": "EP16 제작 여부(사용자 결정) 뒤에 진행"
+  "note": "원래 예정 12/15. 끝 문구 제안(12/15)은 이 결정 뒤에만 할 수 있어 한 항목으로 합침"
  },
  {
   "date": "2026-12-15",
