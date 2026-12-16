@@ -183,9 +183,11 @@
   "channel": "painted",
   "task": "EP15 게시 (아침, 08:30 전 완료 또는 09:10 이후 시작 — 유튜브 탭 요청)",
   "owner": "영상 탭",
-  "done": false,
-  "status": "남음",
-  "note": "metrics.csv에 EP15가 없어 미게시로 판단(12/16 확인). YouTube·Instagram판은 있고 TikTok판이 남음 → 게시 시각은 사용자 지정"
+  "done": true,
+  "status": "완료",
+  "note": "예정 12/14에서 이틀 늦게 게시",
+  "done_date": "2026-12-16",
+  "evidence": "YouTube VrJQjh_tDHs · TikTok 7719895989699562773 · Instagram DhAvszdhQJK (post_log.txt 12/16 22:25~22:49)"
  },
  {
   "date": "2026-12-14",
@@ -319,11 +321,13 @@
  {
   "date": "2026-12-16",
   "channel": "mongle",
-  "task": "한글 공부 6편 ㅂ 게시: 낭독 앞 13줄 완료, 뒤 12줄은 TTS 하루 한도로 17시 이후 생성",
+  "task": "한글 공부 6편 ㅂ 게시",
   "owner": "영상 탭",
-  "status": "진행 중",
-  "note": "STT가 \"비읍\"을 \"피읖\"으로 받아 적은 곳이 있어 다시 확인하고, 의심되면 낭독 전체를 새로 만듦",
-  "done": false
+  "status": "완료",
+  "note": "\"비읍\" 발음은 사용자가 듣고 괜찮다고 확인",
+  "done": true,
+  "done_date": "2026-12-16",
+  "evidence": "https://youtu.be/_kw3_T0DWL0 공개·아동용·재생목록 6번째"
  },
  {
   "date": "2026-12-14",
@@ -353,5 +357,15 @@
   "status": "진행 중",
   "note": "12/16 원인: 수집 지시가 모호해 0으로 읽음(인스타 탭 확인 실제 1명). 수집 지시를 프로필 머리글 숫자 읽기로 고쳐 시험 실행 → FOLLOWERS|1 (머리글 \"게시물 3 팔로워 1 팔로우 0\"). 12/16 09:00 수집에서 1 이상이 들어오면 완료로 바꿈. 데이터 위치: F:\\painted-origins-stats\\data\\metrics.csv, channel=toonminute, platform=instagram",
   "done": false
+ },
+ {
+  "date": "2026-12-16",
+  "channel": "mongle",
+  "task": "한글 공부 7편 ㅅ 게시",
+  "owner": "영상 탭",
+  "status": "완료",
+  "done": true,
+  "done_date": "2026-12-16",
+  "evidence": "https://youtu.be/XbebxAFnEZY 공개·아동용·자막·재생목록 7번째"
  }
 ]

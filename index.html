@@ -248,7 +248,7 @@ function tiles(rows, dates) {
     return `<div class="card tile" style="--c:var(--${p.key})"><div class="name"><span class="dot" style="background:var(--${p.key})"></span>${p.label} 누적 조회수</div>
       <p class="big">${fmt(now)}</p>
       <div class="meta">${delta}</div>
-      <div class="kv"><span>팔로워·구독자</span><b>${fmt(acct?.followers)}</b></div>
+      <div class="kv"><span>팔로워·구독자 (이 계정)</span><b>${fmt(acct?.followers)}</b></div>
       <div class="kv"><span>반응률 (좋아요+댓글÷조회)</span><b>${rate}</b></div>
       <div class="kv"><span>가장 많이 본 편</span><b>${best ? short(lab(best.ep), 14) + ' · ' + fmt(best.views) : '–'}</b></div></div>`;
   }).join('');
@@ -456,7 +456,7 @@ function actions(rows, last) {
       if (g && gain(g) > 0) out.push(li('상승', 't-good', `어제보다 가장 많이 늘어난 영상: ${short(lab(g), 24)} (+${fmt(gain(g))})`));
     }
     const fol = PLATFORMS.reduce((a, p) => a + (rows.find(r => r.date === last && r.platform === p.key && r.ep === 'ALL')?.followers || 0), 0);
-    if (total) out.push(li('병목', 't-warn', `구독·팔로우 전환율 ${(fol / total * 100).toFixed(2)}% (조회 ${fmt(total)} → ${fmt(fol)}명) — 수익화 조건은 구독자 수가 먼저 막힘. ${CH === 'mongle' ? '영상 끝 구독 안내·재생목록 연속 재생 유지(아동용은 댓글 없음)' : '마지막 CTA·고정 댓글·관련 동영상 유지'}`));
+    if (total) out.push(li('병목', 't-warn', `구독·팔로우 전환율 ${(fol / total * 100).toFixed(2)}% (조회 ${fmt(total)} → ${fmt(fol)}명 = 이 채널만 ${PLATFORMS.map(p => p.label + ' ' + fmt(rows.find(r => r.date === last && r.platform === p.key && r.ep === 'ALL')?.followers || 0)).join(' + ')}, ${last} 기준) — 수익화 조건은 구독자 수가 먼저 막힘. ${CH === 'mongle' ? '영상 끝 구독 안내·재생목록 연속 재생 유지(아동용은 댓글 없음)' : '마지막 CTA·고정 댓글·관련 동영상 유지'}`));
     const cm = cur.filter(r => (r.comments || 0) > 0);
     if (cm.length) out.push(li('소통', 't-info', `댓글 있는 영상 ${cm.length}곳 (${cm.slice(0, 4).map(r => `${short(lab(r.ep), 10)} ${PLATFORMS.find(p => p.key === r.platform)?.label}`).join(', ')}) — 답글 확인(승인 범위)`));
   }
