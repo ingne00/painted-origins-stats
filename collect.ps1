@@ -1,5 +1,5 @@
 ﻿# Daily metrics collector for the Painted Origins + 몽글극장 + Toon Minute dashboard (run by Task Scheduler at 09:00).
-# Reads posted URLs from the posting log, asks Aside to read public counts, rewrites today's rows in data/metrics.csv, commits and pushes.
+# Reads posted URLs from the posting log, asks Aside to read public counts, saves today's rows to data/metrics.csv after each step, commits and pushes.
 param([switch]$NoPush)
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $OutputEncoding = [Text.Encoding]::UTF8
@@ -26,6 +26,15 @@ $tasks = [ordered]@{
 }
 
 $rows = @()
+$head = 'date,channel,platform,ep,title,views,likes,comments,shares,followers,url'
+# Saves after every step, so a killed run keeps what it already read. Replaces only today's rows of that channel+platform.
+function Save-Step($ch, $pl) {
+  $new = @($script:rows | Where-Object { $_.channel -eq $ch -and $_.platform -eq $pl } | ForEach-Object { ($_.date, $_.channel, $_.platform, $_.ep, $_.title, $_.views, $_.likes, $_.comments, $_.shares, $_.followers, $_.url) -join ',' })
+  if (-not $new) { return }
+  $keep = @()
+  if (Test-Path $csv) { $keep = @(Get-Content -Encoding utf8 $csv | Select-Object -Skip 1 | Where-Object { $_ -and -not $_.StartsWith("$today,$ch,$pl,") }) }
+  [IO.File]::WriteAllLines($csv, [string[]](@($head) + $keep + $new), (New-Object System.Text.UTF8Encoding($false)))
+}
 function Add-Rows($out, $ch, $pl, $idPat, $urlOf) {
   $n = 0
   $out = $out -replace '\s*ROW\|', "
@@ -42,6 +51,7 @@ ROW|"
   if ($f.Success) { $script:rows += [pscustomobject]@{ date = $today; channel = $ch; platform = $pl; ep = 'ALL'; title = ''; views = ''; likes = ''; comments = ''; shares = ''; followers = $f.Groups[1].Value; url = '' } }
   $flags = ([regex]::Matches($out, '(STEP_FAILED|IG_BACK|YT_BACK)=(?!<)\S+') | ForEach-Object { $_.Value } | Select-Object -Unique) -join ' '
   Write-Run "$ch $pl : $n videos, followers=$($f.Groups[1].Value) $flags"
+  Save-Step $ch $pl
 }
 function Invoke-Aside($title, $ask) {
   $mutex = New-Object System.Threading.Mutex($false, 'Local\InstaQueuePost')
@@ -74,11 +84,6 @@ $out = Invoke-Aside 'Toon Minute stats instagram' $tmig
 Add-Rows $out 'toonminute' 'instagram' '[A-Za-z0-9_-]{9,14}' { param($e) "https://www.instagram.com/reel/$e/" }
 
 if (-not $rows) { Write-Run 'no rows collected; nothing written'; exit 1 }
-$head = 'date,channel,platform,ep,title,views,likes,comments,shares,followers,url'
-$keep = @()
-if (Test-Path $csv) { $keep = Get-Content -Encoding utf8 $csv | Select-Object -Skip 1 | Where-Object { $_ -and -not $_.StartsWith("$today,") } }
-$new = $rows | ForEach-Object { ($_.date, $_.channel, $_.platform, $_.ep, $_.title, $_.views, $_.likes, $_.comments, $_.shares, $_.followers, $_.url) -join ',' }
-[IO.File]::WriteAllLines($csv, [string[]](@($head) + $keep + $new), (New-Object System.Text.UTF8Encoding($false)))
 Write-Run "wrote $($rows.Count) rows for $today"
 
 if ($NoPush) { exit 0 }
