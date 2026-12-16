@@ -88,7 +88,8 @@ Write-Run "wrote $($rows.Count) rows for $today"
 
 if ($NoPush) { exit 0 }
 Set-Location $repo
-git add data/metrics.csv
+python -X utf8 verdict48.py
+git add data/metrics.csv data/verdict48.json
 git commit -q -m "data: metrics $today"
 git push -q origin main
 Write-Run "push exit=$LASTEXITCODE"

@@ -170,13 +170,13 @@
   "evidence": "fk4Qk4gc1j4 공개(이후 12/13 밤 Leda 목소리판 7DT7bB4OBrQ로 교체)"
  },
  {
-  "date": "2026-12-17",
+  "date": "2026-12-23",
   "channel": "painted",
   "task": "TikTok 표시 이름을 Painted Origins로 맞추기 (@핸들은 그대로)",
   "owner": "유튜브 탭",
   "done": false,
   "status": "남음",
-  "note": "원래 예정 12/14. 지금 이름을 조회해 확인한 뒤, 다르면 사용자 승인을 받아 변경"
+  "note": "원래 예정 12/14. 12/16 23:40 사용자 승인으로 저장했지만 새로고침 뒤에도 unicorrn으로 보이고 12/23까지 변경이 잠김. 반영 대기인지 저장 실패인지 모름: 12/17 10:17 다시 확인, 그대로면 12/23 이후 재시도"
  },
  {
   "date": "2026-12-14",
@@ -203,9 +203,11 @@
   "channel": "painted",
   "task": "EP16 이후 제작 여부 결정 (사용자 승인 필요). 승인되면 영상 탭이 보내기 유도·다음 편 예고 끝 문구를 넣어 제안",
   "owner": "사용자",
-  "done": false,
-  "status": "남음",
-  "note": "원래 예정 12/15. 끝 문구 제안(12/15)은 이 결정 뒤에만 할 수 있어 한 항목으로 합침"
+  "done": true,
+  "status": "완료",
+  "note": "원래 예정 12/15. 끝 문구 제안(12/15)은 이 결정 뒤에만 할 수 있어 한 항목으로 합침",
+  "done_date": "2026-12-16",
+  "evidence": "사용자 지시 12/16 \"EP16 제작도 시작해줘\" (EP16만 승인, EP17은 미정)"
  },
  {
   "date": "2026-12-15",
@@ -222,8 +224,10 @@
   "channel": "painted",
   "task": "실험 판정 (제목·훅·CTA 규칙 6-10 효과)",
   "owner": "유튜브 탭",
-  "done": false,
-  "status": "남음"
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-16",
+  "evidence": "인수인계.md §6-10 12/16 23:35: 중간 팔로우 자막 제거, TikTok 역할극형 첫 문장 채택(편마다 2개라 약한 근거), YouTube 아침 게시 유지, Instagram은 결론 없음"
  },
  {
   "date": "2026-12-17",
@@ -371,5 +375,23 @@
   "done": true,
   "done_date": "2026-12-16",
   "evidence": "data/verdict48.json, 편별 최신 수치 표"
+ },
+ {
+  "date": "2026-12-16",
+  "channel": "toonminute",
+  "task": "TM04 게시 (긴 영상·Shorts·Instagram)",
+  "owner": "영상 탭",
+  "done": true,
+  "status": "완료",
+  "done_date": "2026-12-16",
+  "evidence": "YouTube jUWUmjUavpY · lTAMW6XQuGM, Instagram DhA1fKRzZyf"
+ },
+ {
+  "date": "2026-12-17",
+  "channel": "painted",
+  "task": "EP16 「No lead in your pencil」 게시 (게시 시각은 사용자가 지정)",
+  "owner": "영상 탭",
+  "done": false,
+  "status": "남음"
  }
 ]
