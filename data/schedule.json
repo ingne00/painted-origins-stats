@@ -388,27 +388,35 @@
   "evidence": "YouTube jUWUmjUavpY · lTAMW6XQuGM, Instagram DhA1fKRzZyf"
  },
  {
-  "date": "2026-12-18",
+  "date": "2026-12-17",
   "channel": "painted",
-  "task": "EP16 「No lead in your pencil」 게시 (아침 07:00 자동 예약)",
+  "task": "EP16 「No lead in your pencil」 게시",
   "owner": "영상 탭",
   "done": false,
   "status": "남음",
-  "note": "사용자 지시 12/17. 낮 12시가 지나면 올리지 않고 새 시각을 묻는다"
+  "note": "사용자 지시 12/17 저녁: 오늘 게시"
  },
  {
-  "date": "2026-12-19",
+  "date": "2026-12-18",
   "channel": "painted",
-  "task": "EP17 「Money that faded」 게시 (게시 시각은 사용자가 지정)",
+  "task": "EP17 「Money that faded」 게시 (시각은 사용자가 지정)",
   "owner": "영상 탭",
   "done": false,
   "status": "남음",
-  "note": "12/17 제작 승인. 하루 1편 규칙에 따라 EP16 다음 날 이후"
+  "note": "사용자 지시 12/17: 내일 게시"
  },
  {
   "date": "2026-12-17",
   "channel": "mongle",
-  "task": "한글 공부 9편 ㅈ · 10편 ㅊ 게시 (8편 ㅇ은 피클 자료만 있고 미제작)",
+  "task": "한글 공부 8편 ㅇ · 9편 ㅈ 게시 (ㅇ 먼저)",
+  "owner": "영상 탭",
+  "done": false,
+  "status": "남음"
+ },
+ {
+  "date": "2026-12-18",
+  "channel": "mongle",
+  "task": "한글 공부 10편 ㅊ 게시",
   "owner": "영상 탭",
   "done": false,
   "status": "남음"
