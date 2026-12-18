@@ -410,8 +410,9 @@
   "channel": "mongle",
   "task": "한글 공부 8편 ㅇ · 9편 ㅈ 게시 (ㅇ 먼저)",
   "owner": "영상 탭",
-  "done": false,
-  "status": "남음"
+  "done": true,
+  "status": "완료",
+  "evidence": "12/17 23시대 공개 · 8편 mNDW44OfRAE · 9편 XITWTuoy25k"
  },
  {
   "date": "2026-12-18",

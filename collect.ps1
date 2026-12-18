@@ -1,6 +1,8 @@
 ﻿# Daily metrics collector for the Painted Origins + 몽글극장 + Toon Minute dashboard (run by Task Scheduler at 09:00).
 # Reads posted URLs from the posting log, asks Aside to read public counts, saves today's rows to data/metrics.csv after each step, commits and pushes.
-param([switch]$NoPush)
+# -Only runs just the named steps: youtube tiktok instagram (Painted Origins), mongle, tmyoutube, tminstagram. Example: -Only youtube
+param([switch]$NoPush, [string[]]$Only)
+function Want($k) { -not $Only -or $Only -contains $k }
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $OutputEncoding = [Text.Encoding]::UTF8
 $repo = 'F:\painted-origins-stats'
@@ -55,7 +57,7 @@ ROW|"
 }
 function Invoke-Aside($title, $ask) {
   $mutex = New-Object System.Threading.Mutex($false, 'Local\InstaQueuePost')
-  try { $got = $mutex.WaitOne([TimeSpan]::FromMinutes(60)) } catch [System.Threading.AbandonedMutexException] { $got = $true }
+  try { $got = $mutex.WaitOne([TimeSpan]::FromMinutes(120)) } catch [System.Threading.AbandonedMutexException] { $got = $true }
   if (-not $got) { Write-Run "$title : skipped (Aside busy)"; return '' }
   $out = & $aside exec --agent claude-code --title $title --timeout 30m $ask 2>&1 | Out-String
   $mutex.ReleaseMutex()
@@ -63,7 +65,7 @@ function Invoke-Aside($title, $ask) {
 }
 foreach ($pl in $tasks.Keys) {
   $list = $urls.Keys | Where-Object { $_ -like "$pl|*" } | Sort-Object | ForEach-Object { "$($_.Split('|')[1]) $($urls[$_])" }
-  if (-not $list) { continue }
+  if (-not $list -or -not (Want $pl)) { continue }
   $ask = "$rules`n$($tasks[$pl])`nVideos:`n$($list -join "`n")`nOutput one line per video exactly like ROW|ep11|views|likes|comments|shares and one line FOLLOWERS|number."
   $out = Invoke-Aside "Painted Origins stats $pl" $ask
   $p = $pl
@@ -72,16 +74,22 @@ foreach ($pl in $tasks.Keys) {
 
 # 몽글극장 (YouTube only, made-for-kids brand channel under the 니그스 Google account)
 $mongle = "$rules`nYouTube Studio: note which channel is active now. Open the account switcher and switch to the brand channel '몽글극장' (@mongletheater, id UCIve71nRLvjQhLeg9MSttDA). In Content, read EVERY video (Videos tab and Shorts tab): video id, views, likes, comments, and the title. Read the subscriber count from the dashboard. Then switch back to the channel that was active at the start and print YT_BACK=<that channel name>.`nOutput one line per video exactly like ROW|<videoId>|views|likes|comments|-|<title> and one line FOLLOWERS|number."
+if (Want 'mongle') {
 $out = Invoke-Aside '몽글극장 stats youtube' $mongle
 Add-Rows $out 'mongle' 'youtube' '[A-Za-z0-9_-]{11}' { param($e) "https://youtu.be/$e" }
+}
 
 # Toon Minute (English animation channel, not for kids; YouTube brand channel + Instagram 0deerr0)
 $tmyt = "$rules`nYouTube Studio: note which channel is active now. Open the account switcher and switch to the brand channel 'Toon Minute' (@toonminuteshorts, id UCulnkZFCjIGfVPDHJvOevJw). In Content, read EVERY video (Videos tab and Shorts tab): video id, views, likes, comments, and the title. Read the subscriber count from the dashboard. Then switch back to the channel that was active at the start and print YT_BACK=<that channel name>.`nOutput one line per video exactly like ROW|<videoId>|views|likes|comments|-|<title> and one line FOLLOWERS|number."
+if (Want 'tmyoutube') {
 $out = Invoke-Aside 'Toon Minute stats youtube' $tmyt
 Add-Rows $out 'toonminute' 'youtube' '[A-Za-z0-9_-]{11}' { param($e) "https://youtu.be/$e" }
+}
 $tmig = "$rules`ninstagram.com: switch to the account 0deerr0 with the account switcher (never log out). Open every reel on the 0deerr0 profile: read the reel code from its URL (instagram.com/reel/<code>/), views (plays), likes, comments, shares only if shown, and the first line of the caption. Then open https://www.instagram.com/0deerr0/ directly and read the follower count from the profile header: it is the number next to the word followers (or follower when it is 1), NOT posts and NOT following; a small account can have 1 or 2. Print it as FOLLOWERS|<that number> and also FOLLOWERS_TEXT|<the header text exactly as shown, e.g. 3 posts 1 follower 5 following>. Finally switch the active account back to 0goosse0 and print IG_BACK=0goosse0.`nOutput one line per reel exactly like ROW|<code>|views|likes|comments|shares|<caption first line> and one line FOLLOWERS|number."
+if (Want 'tminstagram') {
 $out = Invoke-Aside 'Toon Minute stats instagram' $tmig
 Add-Rows $out 'toonminute' 'instagram' '[A-Za-z0-9_-]{9,14}' { param($e) "https://www.instagram.com/reel/$e/" }
+}
 
 if (-not $rows) { Write-Run 'no rows collected; nothing written'; exit 1 }
 Write-Run "wrote $($rows.Count) rows for $today"
