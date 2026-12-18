@@ -180,5 +180,18 @@
   },
   "rate": 2.08,
   "verdict": "보통"
+ },
+ "ep15": {
+  "posted": "2026-12-16 22:49",
+  "measured": "2026-12-18 23:03",
+  "hours": 48,
+  "views": 523,
+  "by": {
+   "tiktok": 333,
+   "instagram": 124,
+   "youtube": 66
+  },
+  "rate": 2.68,
+  "verdict": "보통"
  }
 }
