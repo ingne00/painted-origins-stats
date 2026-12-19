@@ -97,7 +97,7 @@
   .sitem .sub { font-size: 13px; color: var(--ink2); margin-top: 4px; }
   .sitem.sev { border-left: 4px solid #dc3c3d; }
   .stat { flex: none; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 8px; }
-  .s-done { background: rgba(31,150,90,.14); color: var(--up); } .s-doing { background: rgba(37,125,224,.14); color: #257de0; } .s-open { background: rgba(181,125,0,.14); color: #b57d00; }
+  .s-done { background: rgba(31,150,90,.14); color: var(--up); } .s-doing { background: rgba(37,125,224,.14); color: #257de0; } .s-open { background: rgba(181,125,0,.14); color: #b57d00; } .s-stop { background: rgba(120,120,120,.16); color: var(--ink2); }
   .ssum { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
   .donelog { margin-top: 16px; } .donelog summary { cursor: pointer; font-weight: 700; margin-bottom: 8px; }
   .chip { flex: none; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 3px 10px; color: #fff; }
@@ -142,6 +142,14 @@
       <li><b>수익 3 · 형식 전환 시험</b>: Painted를 퀴즈·what-if 형식으로 바꾼다. 이 형식은 편당 YouTube 조회가 Painted보다 4~5배 많았다(Toon Minute 1,170~1,408회, Painted 최근 10편 평균 267회). 목표는 48시간 조회 1,000회와 조회 1,000회당 팔로우 1명. EP18 주제 승인이 필요하다.</li>
     </ol>
     <p class="sub"><b>멈춤:</b> 편마다 9개 언어 자막, 같은 형식의 매일 1편 제작, 몽글 자장가·동요 추가 제작, 1/09·1/20 날짜만 기다리는 판정.</p>
+    <h3>결과로 보여 줄 숫자 (매일 21:00 이 칸 갱신)</h3>
+    <table>
+      <tr><th>지표</th><th>지금</th><th>목표</th><th>증거</th></tr>
+      <tr><td>한글 자음 PDF 매출</td><td>0원 · 0건</td><td>12/27까지 1건 이상, 1/19까지 10건</td><td>스마트스토어 판매 화면 캡처 + 이 칸</td></tr>
+      <tr><td>형식 전환 편 48시간 YouTube 조회</td><td>Painted 최근 10편 평균 267회</td><td>1,000회 이상</td><td>성과 탭 + data/metrics.csv</td></tr>
+      <tr><td>3채널 구독·팔로우 합계</td><td>11명</td><td>12/31까지 50명</td><td>성과 탭 팔로워 칸</td></tr>
+    </table>
+    <p class="sub">첫 판정은 12/27이다. PDF가 1건 이상 팔리면 성공이고, 0건이면 실패로 보고 가격·썸네일·판매처를 다른 가설로 바꾼다. 이 약속을 못 지키면 총괄의 해임 기준을 따른다.</p>
   </section>
   <nav class="tabs" role="tablist" aria-label="채널">
     <button role="tab" data-ch="painted">Painted Origins</button>
@@ -283,7 +291,8 @@ function hero(rows, dates) {
   }).join('');
   document.getElementById('totallab').textContent = PLATFORMS.length > 1 ? `${PLATFORMS.length}개 플랫폼 누적 조회` : `${PLATFORMS[0].label} 누적 조회`;
   const days = Math.ceil((new Date(CHANNELS[CH].judge + 'T00:00:00') - new Date()) / 864e5);
-  document.getElementById('dday').textContent = days > 0 ? `반응 점검일(${CHANNELS[CH].judge.slice(5).replace('-', '/')})까지 D-${days}` : '반응 점검일 지남';
+  const stopped = SCHED.some(x => x.channel === CH && x.date === CHANNELS[CH].judge && x.status === '멈춤');
+  document.getElementById('dday').textContent = stopped ? `반응 점검일(${CHANNELS[CH].judge.slice(5).replace('-', '/')}) 멈춤` : days > 0 ? `반응 점검일(${CHANNELS[CH].judge.slice(5).replace('-', '/')})까지 D-${days}` : '반응 점검일 지남';
 }
 
 function epChart(rows, last) {
@@ -489,12 +498,12 @@ function schedule() {
   const today = todayStr();
   const list = SCHED.filter(mine).sort((a, b) => a.date.localeCompare(b.date));
   const st = s => s.status || (s.done ? '완료' : '남음');
-  const open = list.filter(s => st(s) !== '완료');
+  const open = list.filter(s => st(s) !== '완료' && st(s) !== '멈춤');
   const late = open.filter(s => s.date < today);
   const ahead = open.filter(s => s.date >= today);
-  const done = list.filter(s => st(s) === '완료').sort((a, b) => (b.done_date || b.date).localeCompare(a.done_date || a.date));
+  const done = list.filter(s => st(s) === '완료' || st(s) === '멈춤').sort((a, b) => (b.done_date || b.date).localeCompare(a.done_date || a.date));
   const sev = list.filter(s => s.severity);
-  const STC = { '완료': 's-done', '진행 중': 's-doing', '남음': 's-open' };
+  const STC = { '완료': 's-done', '진행 중': 's-doing', '남음': 's-open', '멈춤': 's-stop' };
   const stChip = s => `<span class="stat ${STC[st(s)]}">${st(s)}</span>`;
   const own = s => `<span class="chip ${OWNER[s.owner] || 'o-other'}">${s.owner}</span>`;
   const sub = s => s.note ? `<div class="sub">${s.note}</div>` : '';
@@ -504,14 +513,14 @@ function schedule() {
     return `<b>${d.slice(5).replace('-', '/')} (${WD[dt.getDay()]})</b><span>${dd === 0 ? '오늘' : dd > 0 ? 'D-' + dd : -dd + '일 지남'}</span>`;
   };
   const cnt = k => list.filter(s => st(s) === k).length;
-  let html = `<div class="ssum"><span class="stat s-done">완료 ${cnt('완료')}</span><span class="stat s-doing">진행 중 ${cnt('진행 중')}</span><span class="stat s-open">남음 ${cnt('남음')}</span><span class="note">완료는 확인까지 끝난 것만, 날짜와 증거를 함께 적습니다. 완료 항목은 아래 남은 일에서 빠집니다.</span></div>`;
+  let html = `<div class="ssum"><span class="stat s-done">완료 ${cnt('완료')}</span><span class="stat s-doing">진행 중 ${cnt('진행 중')}</span><span class="stat s-open">남음 ${cnt('남음')}</span>${cnt('멈춤') ? `<span class="stat s-stop">멈춤 ${cnt('멈춤')}</span>` : ''}<span class="note">완료는 확인까지 끝난 것만, 날짜와 증거를 함께 적습니다. 완료 항목은 아래 남은 일에서 빠집니다.</span></div>`;
   if (sev.length) html += `<h3>🔴 심각 문제 · 검수 결과</h3>` + sev.map(s => `<div class="sitem sev">${stChip(s)}<span class="txt">${s.task}<div class="sub"><b>검수</b> ${s.review || '검수 전'}</div>${s.evidence ? `<div class="sub"><b>증거</b> ${s.done_date ? s.done_date.slice(5).replace('-', '/') + ' · ' : ''}${s.evidence}</div>` : ''}</span>${own(s)}</div>`).join('');
   html += `<h3>남은 일</h3>`;
   if (late.length) html += `<div class="day late"><div class="d"><b>지난 미완료 ${late.length}건</b><span>먼저 처리</span></div><div>${late.map(s => `<div class="sitem">${stChip(s)}<span class="txt"><span class="tag t-crit">${s.date.slice(5).replace('-', '/')}</span> ${s.severity ? '<span class="tag t-crit">심각</span> ' : ''}${s.task}${sub(s)}</span>${own(s)}</div>`).join('')}</div></div>`;
   const days = [...new Set(ahead.map(s => s.date))];
   html += days.map(d => `<div class="day ${d === today ? 'today' : ''}"><div class="d">${label(d)}</div><div>${ahead.filter(s => s.date === d).map(item).join('')}</div></div>`).join('');
   if (!open.length) html += '<p class="note">남은 일이 없습니다.</p>';
-  if (done.length) html += `<details class="donelog"><summary>✅ 완료 기록 ${done.length}건 (날짜 · 증거)</summary>${done.map(s => `<div class="sitem isdone">${stChip(s)}<span class="txt">${s.task}<div class="sub"><b>${(s.done_date || s.date).slice(5).replace('-', '/')}</b> ${s.evidence || '증거 기록 없음'}</div></span>${own(s)}</div>`).join('')}</details>`;
+  if (done.length) html += `<details class="donelog"><summary>✅ 완료${cnt('멈춤') ? '·멈춤' : ''} 기록 ${done.length}건 (날짜 · 증거)</summary>${done.map(s => `<div class="sitem isdone">${stChip(s)}<span class="txt">${s.task}<div class="sub"><b>${(s.done_date || s.date).slice(5).replace('-', '/')}</b> ${s.evidence || '증거 기록 없음'}</div></span>${own(s)}</div>`).join('')}</details>`;
   html += `<div class="legend3">담당: <span class="chip o-video">영상 탭</span><span class="chip o-yt">유튜브 탭</span><span class="chip o-user">사용자</span> · 상태는 작업할 때 영상 탭이 갱신합니다.</div>`;
   document.getElementById('sched').innerHTML = html;
   const n = late.length + ahead.filter(s => s.date === today).length;
