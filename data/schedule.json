@@ -392,17 +392,19 @@
   "channel": "painted",
   "task": "EP16 「No lead in your pencil」 게시",
   "owner": "영상 탭",
-  "done": false,
-  "status": "남음",
+  "done": true,
+  "status": "완료",
+  "evidence": "12/17 YT QEXKkIi7By4 · TT · IG DhDbM_vhaEt (YT 자막은 12/19 재시도)",
   "note": "사용자 지시 12/17 저녁: 오늘 게시"
  },
  {
   "date": "2026-12-18",
   "channel": "painted",
-  "task": "EP17 「Money that faded」 게시 (시각은 사용자가 지정)",
+  "task": "EP17 「Money that faded」 게시",
   "owner": "영상 탭",
-  "done": false,
-  "status": "남음",
+  "done": true,
+  "status": "완료",
+  "evidence": "12/18 22:36~23:16 YT iRRjuX9WJ5Q · TT · IG DhF6nGQPJL3, 자막 9개 언어",
   "note": "사용자 지시 12/17: 내일 게시"
  },
  {
@@ -417,9 +419,10 @@
  {
   "date": "2026-12-18",
   "channel": "mongle",
-  "task": "한글 공부 10편 ㅊ 게시",
+  "task": "한글 공부 10편 ㅊ · 11편 ㅋ 게시",
   "owner": "영상 탭",
-  "done": false,
-  "status": "남음"
+  "done": true,
+  "status": "완료",
+  "evidence": "10편 JL-ozffyuRI · 11편 lF3-XUG-HeY (11편 설정은 12/19 마무리 중)"
  }
 ]
