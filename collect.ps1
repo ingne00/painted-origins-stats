@@ -51,7 +51,7 @@ ROW|"
   }
   $f = [regex]::Match($out, 'FOLLOWERS\|(\d+)')
   if ($f.Success) { $script:rows += [pscustomobject]@{ date = $today; channel = $ch; platform = $pl; ep = 'ALL'; title = ''; views = ''; likes = ''; comments = ''; shares = ''; followers = $f.Groups[1].Value; url = '' } }
-  $flags = ([regex]::Matches($out, '(STEP_FAILED|IG_BACK|YT_BACK)=(?!<)\S+') | ForEach-Object { $_.Value } | Select-Object -Unique) -join ' '
+  $flags = ([regex]::Matches($out, '(?m)^[\s>*`-]*(STEP_FAILED|IG_BACK|YT_BACK)=(?!<)[^\s)]+') | ForEach-Object { $_.Value -replace '^[\s>*`-]+', '' } | Where-Object { $_ } | Select-Object -Unique) -join ' '
   Write-Run "$ch $pl : $n videos, followers=$($f.Groups[1].Value) $flags"
   Save-Step $ch $pl
 }
