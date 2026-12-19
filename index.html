@@ -425,13 +425,13 @@ function table(rows, last) {
   const ver = verdicts(rows, last);
   const el = document.getElementById('eps');
   if (!eps.length) { el.innerHTML = '<tr><td class="empty">아직 수집된 데이터가 없습니다.</td></tr>'; return; }
-  const h = `<thead><tr><th>${CH !== 'painted' ? '영상' : '편'}</th>${PLATFORMS.map(p => `<th>${p.label} 조회</th><th>좋아요</th><th>댓글</th>`).join('')}<th>합계 조회</th><th>전날 대비</th><th style="text-align:left">판단 (최근 값)</th>${CH === 'painted' ? '<th style="text-align:left">48시간 판정</th>' : ''}</tr></thead>`;
+  const h = `<thead><tr><th>${CH === 'toonminute' ? '콘텐츠' : CH !== 'painted' ? '영상' : '편'}</th>${PLATFORMS.map(p => `<th>${p.label} 조회</th><th>좋아요</th><th>댓글</th>`).join('')}<th>합계 조회</th><th>전날 대비</th><th style="text-align:left">판단 (최근 값)</th>${CH === 'painted' ? '<th style="text-align:left">48시간 판정</th>' : ''}</tr></thead>`;
   const b = eps.map(ep => {
     let sum = 0;
     const cells = PLATFORMS.map(p => {
       const r = cur.find(x => x.ep === ep && x.platform === p.key);
       if (r?.views != null) sum += r.views;
-      const v = r?.url ? `<a href="${r.url}">${fmt(r.views)}</a>` : fmt(r?.views);
+      const v = (r?.url ? `<a href="${r.url}">${fmt(r.views)}</a>` : fmt(r?.views)) + (r?.parts?.length > 1 ? '<br><small>' + r.parts.map(x => `<a href="${x.url}">${x.kind} ${fmt(x.views)}</a>`).join(' · ') + '</small>' : '');
       return `<td>${v}</td><td>${fmt(r?.likes)}</td><td>${fmt(r?.comments)}</td>`;
     }).join('');
     const before = prev ? prev.filter(r => r.ep === ep).reduce((a, r) => a + (r.views || 0), 0) : null;
@@ -563,6 +563,23 @@ function notes() {
   document.getElementById('notes').innerHTML = list.map(n => `<div class="memo"><b>${n.date}</b>${n.text}</div>`).join('') || '<p class="note">아직 메모가 없습니다.</p>';
 }
 
+// Toon Minute: fold same-topic YouTube long + shorts + Instagram reel into one content row (data/groups.json)
+let GROUPS = {};
+function groupRows(rows) {
+  const out = [], by = {};
+  const add = (a, b) => a == null && b == null ? null : (a || 0) + (b || 0);
+  for (const r of rows) {
+    if (r.ep === 'ALL' || !GROUPS[r.ep]) { out.push(r); continue; }
+    const g = GROUPS[r.ep], k = `${r.date}|${r.platform}|${g}`;
+    const part = { kind: r.platform === 'youtube' ? (/#shorts/i.test(r.title || '') ? '쇼츠' : '본편') : '릴스', views: r.views || 0, url: r.url };
+    if (!by[k]) { by[k] = { ...r, ep: g, title: g, parts: [part] }; out.push(by[k]); continue; }
+    const m = by[k];
+    ['views', 'likes', 'comments', 'shares'].forEach(f => m[f] = add(m[f], r[f]));
+    m.parts.push(part);
+  }
+  return out;
+}
+
 // episode order: Painted Origins by episode number, other channels by total views
 function order(cur) {
   const eps = [...new Set(cur.map(r => r.ep))];
@@ -582,7 +599,8 @@ function render(ch) {
   CH = CHANNELS[ch] ? ch : 'painted';
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.ch === CH)));
   document.getElementById('chnote').textContent = CHANNELS[CH].note;
-  const rows = EVERY.filter(r => r.channel === CH);
+  let rows = EVERY.filter(r => r.channel === CH);
+  if (CH === 'toonminute') rows = groupRows(rows);
   const has = new Set(rows.map(r => r.platform));
   PLATFORMS = ALL_PLATFORMS.filter(p => has.has(p.key));
   if (!PLATFORMS.length) PLATFORMS = [ALL_PLATFORMS[0]];
@@ -595,7 +613,7 @@ function render(ch) {
   document.getElementById('legend').innerHTML = PLATFORMS.map(p =>
     `<span><span class="dot" style="background:var(--${p.key})"></span>${p.label}</span>`).join('');
   document.getElementById('legend2').innerHTML = document.getElementById('legend').innerHTML;
-  document.getElementById('epchartlab').textContent = CH !== 'painted' ? '영상별 조회수 (많은 순)' : '편별 조회수';
+  document.getElementById('epchartlab').textContent = CH === 'toonminute' ? '콘텐츠별 누적 조회수 (YouTube 본편+쇼츠 합산 · Instagram 릴스, 많은 순)' : CH !== 'painted' ? '영상별 조회수 (많은 순)' : '편별 조회수';
   document.getElementById('totaldelta').innerHTML = '';
   document.getElementById('trendnote')?.remove();
   schedule();
@@ -613,8 +631,8 @@ function render(ch) {
 }
 
 const getJson = u => fetch(u, { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []);
-Promise.all([load(), getJson('data/schedule.json'), getJson('data/notes.json'), getJson('data/verdict48.json')]).then(([rows, sched, memo, v48]) => {
-  SCHED = sched; NOTES = memo; V48 = v48;
+Promise.all([load(), getJson('data/schedule.json'), getJson('data/notes.json'), getJson('data/verdict48.json'), getJson('data/groups.json')]).then(([rows, sched, memo, v48, groups]) => {
+  GROUPS = Array.isArray(groups) ? {} : groups; SCHED = sched; NOTES = memo; V48 = v48;
   EVERY = rows.map(r => ({ ...r, channel: r.channel || 'painted' }));
   const go = () => history.replaceState(null, '', `#${CH}/${VIEW}`);
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { render(b.dataset.ch); go(); }));
