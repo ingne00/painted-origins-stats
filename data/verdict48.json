@@ -193,5 +193,18 @@
   },
   "rate": 2.68,
   "verdict": "보통"
+ },
+ "ep16": {
+  "posted": "2026-12-17 23:48",
+  "measured": "2026-12-20 13:06",
+  "hours": 61,
+  "views": 183,
+  "by": {
+   "youtube": 2,
+   "tiktok": 160,
+   "instagram": 21
+  },
+  "rate": 4.37,
+  "verdict": "반응 좋음"
  }
 }
