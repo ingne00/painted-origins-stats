@@ -193,5 +193,44 @@
   },
   "rate": 2.68,
   "verdict": "보통"
+ },
+ "ep16": {
+  "posted": "2026-12-17 23:48",
+  "measured": "2026-12-22 22:33",
+  "hours": 119,
+  "views": 185,
+  "by": {
+   "instagram": 22,
+   "youtube": 3,
+   "tiktok": 160
+  },
+  "rate": 4.32,
+  "verdict": "반응 좋음"
+ },
+ "ep17": {
+  "posted": "2026-12-18 23:00",
+  "measured": "2026-12-22 22:33",
+  "hours": 96,
+  "views": 566,
+  "by": {
+   "instagram": 196,
+   "youtube": 29,
+   "tiktok": 341
+  },
+  "rate": 2.47,
+  "verdict": "보통"
+ },
+ "ep18": {
+  "posted": "2026-12-20 12:56",
+  "measured": "2026-12-22 22:33",
+  "hours": 58,
+  "views": 3075,
+  "by": {
+   "instagram": 1505,
+   "youtube": 1344,
+   "tiktok": 226
+  },
+  "rate": 2.31,
+  "verdict": "보통"
  }
 }
