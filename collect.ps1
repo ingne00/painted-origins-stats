@@ -73,7 +73,7 @@ foreach ($pl in $tasks.Keys) {
 }
 
 # 몽글극장 (YouTube only, made-for-kids brand channel under the 니그스 Google account)
-$mongle = "$rules`nYouTube Studio: note which channel is active now. Open the account switcher and switch to the brand channel '몽글극장' (@mongletheater, id UCIve71nRLvjQhLeg9MSttDA). In Content, read EVERY video (Videos tab and Shorts tab): video id, views, likes, comments, and the title. Read the subscriber count from the dashboard. Then switch back to the channel that was active at the start and print YT_BACK=<that channel name>.`nOutput one line per video exactly like ROW|<videoId>|views|likes|comments|-|<title> and one line FOLLOWERS|number."
+$mongle = "$rules`nYouTube Studio: note which channel is active now. Open the account switcher and switch to the brand channel '몽글극장' (@mongletheater, id UCIve71nRLvjQhLeg9MSttDA). In Content, read EVERY video on BOTH tabs: first the Videos tab (동영상, holds the 14+ '[한글 공부]' long videos and the 동화/동요 videos; it is paginated, so go through every page), then the Shorts tab. For each: video id, views, likes, comments, and the title. The channel has at least 23 videos; if you have fewer rows than that, you skipped a tab or a page: go back and finish before printing. Read the subscriber count from the dashboard. Then switch back to the channel that was active at the start and print YT_BACK=<that channel name>.`nOutput one line per video exactly like ROW|<videoId>|views|likes|comments|-|<title> and one line FOLLOWERS|number."
 if (Want 'mongle') {
 $out = Invoke-Aside '몽글극장 stats youtube' $mongle
 Add-Rows $out 'mongle' 'youtube' '[A-Za-z0-9_-]{11}' { param($e) "https://youtu.be/$e" }
