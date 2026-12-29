@@ -5,11 +5,11 @@ param([switch]$NoPush, [string[]]$Only)
 function Want($k) { -not $Only -or $Only -contains $k }
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $OutputEncoding = [Text.Encoding]::UTF8
-$repo = 'F:\painted-origins-stats'
+$repo = 'G:\works\painted-origins-stats'
 $csv = "$repo\data\metrics.csv"
 $runlog = "$repo\collect_log.txt"
-$postlog = 'F:\Aside\unicorn_queue\post_log.txt'
-$aside = 'C:\Users\RR\AppData\Local\Aside\CLI\current\aside.exe'
+$postlog = 'G:\works\unicorn_queue\post_log.txt'
+$aside = "$env:LOCALAPPDATA\Aside\CLI\current\aside.exe"
 function Write-Run($m) { Add-Content -Encoding utf8 -Path $runlog -Value ("[{0}] {1}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm'), $m) }
 $today = Get-Date -Format 'yyyy-MM-dd'
 

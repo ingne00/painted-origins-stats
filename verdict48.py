@@ -4,7 +4,7 @@ import csv, json, os, re
 from datetime import datetime
 D = os.path.dirname(os.path.abspath(__file__))
 F = '%Y-%m-%d %H:%M'
-log = open(r'F:\Aside\unicorn_queue\post_log.txt', encoding='utf-8-sig', errors='ignore').read()
+log = open(r'G:\works\unicorn_queue\post_log.txt', encoding='utf-8-sig', errors='ignore').read()
 posted = {}
 for t, pl, ep in re.findall(r'\[(\d{4}-\d\d-\d\d \d\d:\d\d)\] (youtube|tiktok|instagram) (ep\d+) : posted', log):
     posted.setdefault(ep, {}).setdefault(pl, t)
