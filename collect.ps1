@@ -23,7 +23,7 @@ foreach ($m in (Select-String -Path $postlog -Pattern '(youtube|tiktok|instagram
 $rules = 'READ ONLY. Do not like, follow, comment, pin, message, edit or delete anything. If a login screen or password prompt appears, type nothing: print STEP_FAILED=<reason> with the reason logged_out, and stop. Give every number as a plain integer with no commas (convert 1.2K to 1200, 3.4M to 3400000). Use - when a number is not shown.'
 $tasks = [ordered]@{
   youtube   = "YouTube Studio for channel 'Painted Origins' (@우하하-w6u). From the Content > Shorts list (and the video page if needed), read views, likes, comments for each video below. Read the channel's subscriber count from the Studio dashboard."
-  tiktok    = "TikTok account @user4917629816259. For each video below, read views (from the profile grid) and likes, comments, shares (from the video page). Read the account's follower count from the profile."
+  tiktok    = "TikTok account @user4917629816259. For each video below, read views, likes, comments, shares. Views: use the play count on the profile grid; if the grid shows no number, open TikTok Studio (tiktok.com/tiktokstudio/content) and read the views there, or read the play count on the video page. Never give - for views when any of these shows it. Read the account's follower count from the profile."
   instagram = "instagram.com: switch to the account 0unicorrn0 with the account switcher (never log out). For each reel below read views (plays), likes, comments; shares only if shown. Read the follower count from the 0unicorrn0 profile. Finally switch the active account back to 0goosse0 and print IG_BACK=0goosse0."
 }
 
